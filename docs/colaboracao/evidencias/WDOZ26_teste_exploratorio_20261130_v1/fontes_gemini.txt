@@ -1,4 +1,4 @@
-# Fontes para revis?o de Claude e Gemini ? WDOZ26
+# Fontes para revisão de Claude e Gemini · WDOZ26
 
 ===== README.md =====
 # Rodada 21 · teste exploratório no WDOZ26
@@ -333,7 +333,7 @@ pregao;retornos_pareados;wdo_mediana_abs_bps;wdo_realizada_bps;wdo_mediana_abs_t
 2026-11-26;550;2.58298;113.13146;3.0;15.0;2.87018;172.20721;10.0;10.0
 2026-11-27;553;2.69651;137.40713;3.0;15.0;3.6675;177.35812;13.0;13.0
 
-===== PAR?METROS EFETIVOS E RASTREABILIDADE =====
+===== PARÂMETROS EFETIVOS E RASTREABILIDADE =====
 {
   "sha_executado": "d67991fe40ef6d5dd66e9348ad084a755547b772",
   "aquecimento": {
