@@ -1,0 +1,79 @@
+{
+  "ativo": "WDOZ26",
+  "fuso": "America/Sao_Paulo",
+  "segundos": 60,
+  "tick_pontos": 0.5,
+  "reais_por_ponto_contrato": 10,
+  "lote": 2,
+  "motor": "db9ace693c9396d87198e0973d9708ddeb7668d4",
+  "compilador": "e3f474453e4186c9df83392af9f6fd7284a3e234",
+  "fontes_sha256": {
+    "wdo": "bdf3cfb19500a2cdf4ff060c2894153a2a3ba57fd6b823e4cbd42316bab3648d",
+    "win": "146dcab678fcc9a6259333bf526693ec7fd758518d581bef01847ce12446826b"
+  },
+  "protocolo_win": "docs/colaboracao/evidencias/WINZ26_decisao_elegibilidade_rodada20_v2/protocolo.json",
+  "protocolo_win_sha256": "674190d2253446dddcb6d901149c23ccb0406d015df64f8a7d3925c3c50ee6bd",
+  "perfis": {
+    "v58_original": [
+      "p_alvo_pontos",
+      "p_stop_pontos",
+      "p_offset_limite_stop"
+    ],
+    "scalper_v11_otimizada": [
+      "p_alvopontos",
+      "p_stoppontos",
+      "p_offsetstop"
+    ]
+  },
+  "principal": {
+    "pregao": "2026-11-30",
+    "abertura": "09:00",
+    "ultima_barra": "18:29",
+    "aquecimento": "2026-11-27",
+    "barras_aquecimento": 86
+  },
+  "diagnostico_lacunas": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "estabilidade_pareada": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "custos": {
+    "sem_fricao": {
+      "custo_por_contrato_lado": 0,
+      "slippage_ticks": 0
+    },
+    "comparavel_win": {
+      "custo_por_contrato_lado": 0.5,
+      "slippage_ticks": 1
+    },
+    "principal": {
+      "custo_por_contrato_lado": 1.1,
+      "slippage_ticks": 1
+    },
+    "estresse": {
+      "custo_por_contrato_lado": 2,
+      "slippage_ticks": 2
+    }
+  },
+  "distancias": {
+    "mesmos_pontos": "1",
+    "mesmos_ticks": "0.1",
+    "mesmo_valor": "0.02"
+  },
+  "grade_multiplicadores": [
+    "0.5",
+    "1",
+    "2"
+  ],
+  "grade_distancia": {
+    "ordem": "produto cartesiano alvo x stop sobre a conversao monetaria bruta",
+    "arredondamento": "meio tick para cima, minimo 1 tick; offset fica na escala monetaria",
+    "deduplicacao": "tupla de alvo, stop e offset"
+  },
+  "classificacao": "exploratorio, uma sessao completa; sem selecao ou aprovacao fora da amostra"
+}
