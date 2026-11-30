@@ -1,0 +1,840 @@
+# Fontes para revis?o de Claude e Gemini ? WDOZ26
+
+===== README.md =====
+# Rodada 21 · teste exploratório no WDOZ26
+
+**O WDO oscilou menos em percentual nos três pregões pareados. Em reais por contrato, o movimento mediano foi maior.** No replay de 30/11, manter as distâncias em pontos do WIN deu prejuízo nos dois perfis. Preservar a quantidade de ticks produziu o melhor líquido observado de cada perfil no cenário principal, em uma única sessão. [Matriz completa](replays.csv) · [Configuração e resultados em JSON](resultado.json)
+
+## Dados e cobertura
+
+A exportação WDOZ26 de 1 minuto contém **10.000 barras em 58 pregões**, de 01/09 a 30/11/2026, 650.816 bytes. SHA-256 `bdf3cfb19500a2cdf4ff060c2894153a2a3ba57fd6b823e4cbd42316bab3648d`. O CSV tem horário, OHLC, Trades, Quantity, Volume financeiro, agressão e VWAP diária. O contrato é identificado no nome da fonte. A tabela de candles não tem coluna de ticker nem eventos de livro. As linhas estão em ordem decrescente e não houve duplicatas, dados ausentes, OHLC inconsistente ou preços fora da grade de 0,5 ponto. O controle de VWAP por volume e quantidade concordou, dentro de 0,01 ponto, em todas as 10.000 barras.
+
+Houve **17.140 minutos ausentes entre as primeiras e últimas barras de cada dia**. A densidade variou de poucas negociações em setembro para 977.270 negócios e 3.583.501 contratos em 30/11. O CSV não permite distinguir, nos minutos ausentes, falta de negociação de ausência na captura. Só 30/11 cobre os 570 minutos de 09:00 a 18:29. O teste principal usa as últimas 86 barras consecutivas de 27/11 (17:04–18:29) como aquecimento, sem contar operações desse histórico. [Inventário por pregão](cobertura.csv) · [Protocolo pré-replay](PROTOCOLO.md)
+
+## Replay principal de 30/11
+
+Foram **114 execuções**: 88 na sessão completa (dois perfis × 11 variantes × quatro cenários de fricção), 22 sem histórico anterior e quatro no diagnóstico de 25–27/11. Os dois perfis usaram **2 contratos**, OHLC de **1 minuto**, tick de **0,5 ponto** e **R$ 10 por ponto e contrato**. Na tabela, custo de **R$ 1,10 por contrato e lado** e slippage de **1 tick**. O motor e os NTSLs foram preservados. [Especificação WDO na B3](https://www.b3.com.br/en_us/products-and-services/trading/exchange-rates/mini-u-s-dollar-futures.htm) · [Parâmetros de todas as variantes](resultado.json)
+
+| Perfil | Conversão | Alvo / stop / folga em pontos WDO | Operações | Acertos | Líquido | Drawdown | Fator de lucro |
+|---|---|---:|---:|---:|---:|---:|---:|
+| v5.8 original | Mesmos pontos | 400 / 350 / 50 | 3 | 0/3 | −R$ 603,20 | R$ 603,20 | 0,00 |
+| v5.8 original | Mesmos ticks | 40 / 35 / 5 | 5 | 2/5 | +R$ 1.128,00 | R$ 388,80 | 3,44 |
+| v5.8 original | Mesmo valor monetário | 8 / 7 / 1 | 10 | 5/10 | +R$ 136,00 | R$ 333,20 | 1,21 |
+| Scalper v1.1 otimizada | Mesmos pontos | 100 / 150 / 10 | 7 | 3/7 | −R$ 20,80 | R$ 243,20 | 0,93 |
+| Scalper v1.1 otimizada | Mesmos ticks | 10 / 15 / 1 | 7 | 3/7 | +R$ 69,20 | R$ 243,20 | 1,24 |
+| Scalper v1.1 otimizada | Mesmo valor monetário | 2 / 3 / 0,5 | 7 | 4/7 | −R$ 60,80 | R$ 148,80 | 0,73 |
+
+No cenário principal, **8 das 11** variantes da v5.8 ficaram positivas. A melhor teve 40% de acerto, 5 pontos percentuais abaixo da referência de 45%, e ficou R$ 1.872 abaixo da referência de R$ 3 mil por pregão. A v5.8 monetária passou de +R$ 136,00 no cenário principal a −R$ 80,00 no estresse de dois ticks e R$ 2 por lado. Sem aquecimento anterior, a mesma variante marcou +R$ 446,00 com 6/10 acertos. A diferença de R$ 310 mostra a sensibilidade ao histórico nesse dia.
+
+A Scalper ficou positiva em **1 das 11** variantes no cenário principal e em **0 das 11** no estresse. Sua melhor teve 42,9% de acerto, 2,1 pontos percentuais abaixo de 45%, e ficou R$ 2.930,80 abaixo da referência diária. A versão monetária teve 57,1% de acerto e prejuízo. Os cenários de grade mais estreita da Scalper tiveram barras ambíguas, identificadas na matriz. As seis conversões da tabela tiveram zero ambiguidade no principal.
+
+No diagnóstico esparso de 25 a 27/11, a v5.8 monetária somou **−R$ 299,20 em 18 operações** e a Scalper monetária **+R$ 35,60 em uma operação**. As lacunas reiniciam janelas e podem afetar o estado e o contador diário da v5.8. Esses valores documentam a sensibilidade e ficam fora da avaliação de desempenho da sessão completa. [Diagnóstico anterior de lacunas](../WINZ26_protocolo_rodada20_v1/diagnostico_lacunas.json)
+
+## Comparação de estabilidade com o WIN
+
+Foram **1.644 retornos de um minuto pareados** em 25–27/11, com minutos consecutivos em ambos os ativos. A mediana absoluta e a volatilidade realizada em pontos-base foram menores no WDO nos três dias. A mediana em reais por contrato foi **R$ 15 no WDO**, ante **R$ 10, R$ 10 e R$ 13 no WIN**. A comparação cobre as três sessões compartilhadas. A base WIN termina em 27/11, por isso 30/11 não entra no pareamento. [Volatilidade pareada](estabilidade.csv)
+
+## Reprodução e revisão
+
+- **SHA executado** `d67991fe40ef6d5dd66e9348ad084a755547b772`.
+- **Motor** `db9ace693c9396d87198e0973d9708ddeb7668d4`. **Compilador** `e3f474453e4186c9df83392af9f6fd7284a3e234`.
+- A suíte local passou com **149 testes**. A matriz inteira foi reproduzida byte a byte no mesmo SHA, em aproximadamente sete segundos por execução da grade no Windows.
+- Claude pode revisar a grade de preços, as regras OHLC e o efeito do histórico. Gemini pode conferir cobertura, a definição de estabilidade, fricção e o limite de uma sessão completa. [Fontes para revisão](fontes_gemini.txt)
+
+```powershell
+py -3.11 -m tools.estudo_exploratorio_wdo --wdo $csvWdo --win $csvWin --protocolo $protocolo --saida $resultado
+py -3.11 -m pytest -q
+```
+
+A grade cobre os parâmetros e cenários declarados. Os resultados são exploratórios. Outros recortes, uma execução nativa no Profit e uma validação formal do WDO seguem separados. A amostra formal do WIN segue intacta. Estão publicados somente os agregados gerados pelo simulador e o manifesto. A captura original fica no Windows devido à restrição de redistribuição do Market Data no termo da Nelogica. [Cláusula 6.3(iv) do termo](https://www.nelogica.com.br/termo-responsabilidade-usuario) · [Hashes dos artefatos](SHA256SUMS.txt)
+
+===== PROTOCOLO.md =====
+# WDOZ26 · protocolo do teste exploratório
+
+Pesquisa separada da validação formal do WINZ26. Os perfis avaliados são a **v5.8 original** e a **Scalper v1.1 otimizada**, que foram congelados na rodada 20 para WIN. O teste isola como essas duas estratégias se comportam no WDO. Arquiteturas para outros intervalos, outros perfis e a validação nativa no Profit ficam fora deste recorte. [Parâmetros congelados na origem](../WINZ26_decisao_elegibilidade_rodada20_v2/protocolo.json) · [Configuração deste estudo](protocolo.json)
+
+A sessão de **30/11/2026** é o único pregão completo da exportação. As últimas 86 barras consecutivas de **27/11** são exclusivamente histórico. A série de 30/11 sem histórico anterior e os pregões incompletos de **25 a 27/11** são controles de sensibilidade à cobertura. Nenhuma barra sintética é inserida. O replay usa fechamento para avaliação, elegibilidade na barra seguinte e as regras OHLC da rodada 20. VWAP usa o preço médio implícito por barra, calculado com volume financeiro e contratos. Trades, Quantity, Volume e saldo de agressão vêm da exportação. O saldo de agressão nativo é injetado.
+
+| Transferência | Distâncias de alvo, stop e folga |
+|---|---|
+| Mesmos pontos | Fator 1 |
+| Mesma quantidade de ticks | Fator 0,1 |
+| Mesmo valor monetário por contrato | Fator 0,02 |
+| Grade local | Fatores 0,5, 1 e 2 em alvo e stop da conversão monetária bruta, em todas as combinações. Folga monetária fixa |
+
+Os níveis ficam na grade do WDO por arredondamento ao tick mais próximo, com meio tick para cima e mínimo de um tick positivo. Tuplas com distâncias iguais são executadas apenas uma vez na grade. Os demais parâmetros são os congelados, inclusive filtros de Trades. O WDO tem tick de **0,5 ponto** e **R$ 10 por ponto e contrato**. O WIN usa 5 pontos e R$ 0,20 por ponto e contrato. Ambos os perfis são simulados com dois contratos. [Especificação WDO da B3](https://www.b3.com.br/en_us/products-and-services/trading/exchange-rates/mini-u-s-dollar-futures.htm) · [Especificação WIN da B3](https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/mercado-de-acoes/futuro-de-ibovespa.htm)
+
+São quatro cenários de fricção no recorte principal, definidos como **custo em reais por contrato e lado / slippage em ticks**: 0/0, 0,50/1, 1,10/1 e 2,00/2. O principal (1,10/1) é um cenário, sem pretensão de reproduzir a cobrança de uma conta. A comparação de estabilidade usa apenas retornos de fechamento a fechamento em minutos consecutivos presentes nos dois ativos em 25–27/11. Publica mediana absoluta e volatilidade realizada em pontos-base, além de movimentos medianos em tick e em reais por contrato.
+
+A grade é exaustiva dentro da lista de combinações e a sessão observada é exploratória. Nenhum parâmetro será selecionado como aprovado com base nessa sessão. A exportação bruta do Profit permanece no Windows. Os CSVs públicos são agregados produzidos localmente de cobertura e métricas de simulação. [Termo de uso da Nelogica, cláusula 6.3(iv)](https://www.nelogica.com.br/termo-responsabilidade-usuario)
+
+===== protocolo.json =====
+{
+  "ativo": "WDOZ26",
+  "fuso": "America/Sao_Paulo",
+  "segundos": 60,
+  "tick_pontos": 0.5,
+  "reais_por_ponto_contrato": 10,
+  "lote": 2,
+  "motor": "db9ace693c9396d87198e0973d9708ddeb7668d4",
+  "compilador": "e3f474453e4186c9df83392af9f6fd7284a3e234",
+  "fontes_sha256": {
+    "wdo": "bdf3cfb19500a2cdf4ff060c2894153a2a3ba57fd6b823e4cbd42316bab3648d",
+    "win": "146dcab678fcc9a6259333bf526693ec7fd758518d581bef01847ce12446826b"
+  },
+  "protocolo_win": "docs/colaboracao/evidencias/WINZ26_decisao_elegibilidade_rodada20_v2/protocolo.json",
+  "protocolo_win_sha256": "674190d2253446dddcb6d901149c23ccb0406d015df64f8a7d3925c3c50ee6bd",
+  "perfis": {
+    "v58_original": [
+      "p_alvo_pontos",
+      "p_stop_pontos",
+      "p_offset_limite_stop"
+    ],
+    "scalper_v11_otimizada": [
+      "p_alvopontos",
+      "p_stoppontos",
+      "p_offsetstop"
+    ]
+  },
+  "principal": {
+    "pregao": "2026-11-30",
+    "abertura": "09:00",
+    "ultima_barra": "18:29",
+    "aquecimento": "2026-11-27",
+    "barras_aquecimento": 86
+  },
+  "diagnostico_lacunas": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "estabilidade_pareada": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "custos": {
+    "sem_fricao": {
+      "custo_por_contrato_lado": 0,
+      "slippage_ticks": 0
+    },
+    "comparavel_win": {
+      "custo_por_contrato_lado": 0.5,
+      "slippage_ticks": 1
+    },
+    "principal": {
+      "custo_por_contrato_lado": 1.1,
+      "slippage_ticks": 1
+    },
+    "estresse": {
+      "custo_por_contrato_lado": 2,
+      "slippage_ticks": 2
+    }
+  },
+  "distancias": {
+    "mesmos_pontos": "1",
+    "mesmos_ticks": "0.1",
+    "mesmo_valor": "0.02"
+  },
+  "grade_multiplicadores": [
+    "0.5",
+    "1",
+    "2"
+  ],
+  "grade_distancia": {
+    "ordem": "produto cartesiano alvo x stop sobre a conversao monetaria bruta",
+    "arredondamento": "meio tick para cima, minimo 1 tick; offset fica na escala monetaria",
+    "deduplicacao": "tupla de alvo, stop e offset"
+  },
+  "classificacao": "exploratorio, uma sessao completa; sem selecao ou aprovacao fora da amostra"
+}
+
+===== replays.csv =====
+cenario;perfil;variante;custo;operacoes;acertos;liquido;media_operacao;fator_lucro_liquido;drawdown_max;duracao_mediana_s;duracao_p90_s;taxa_acerto;operacoes_por_pregao;liquido_por_pregao;max_contratos;ambiguidades_ohlc
+principal;v58_original;mesmos_pontos;sem_fricao;3;0;-530.0;-176.66667;0.0;530.0;8100.0;11172.0;0.0;3.0;-530.0;2;0
+principal;v58_original;mesmos_pontos;comparavel_win;3;0;-596.0;-198.66667;0.0;596.0;8100.0;11172.0;0.0;3.0;-596.0;2;0
+principal;v58_original;mesmos_pontos;principal;3;0;-603.2;-201.06667;0.0;603.2;8100.0;11172.0;0.0;3.0;-603.2;2;0
+principal;v58_original;mesmos_pontos;estresse;3;0;-674.0;-224.66667;0.0;674.0;8100.0;11172.0;0.0;3.0;-674.0;2;0
+principal;v58_original;mesmos_ticks;sem_fricao;5;2;1210.0;242.0;4.10256;340.0;2220.0;6012.0;0.4;5.0;1210.0;2;0
+principal;v58_original;mesmos_ticks;comparavel_win;5;2;1140.0;228.0;3.5;384.0;2220.0;6012.0;0.4;5.0;1140.0;2;0
+principal;v58_original;mesmos_ticks;principal;5;2;1128.0;225.6;3.43523;388.8;2220.0;6012.0;0.4;5.0;1128.0;2;0
+principal;v58_original;mesmos_ticks;estresse;5;2;1050.0;210.0;2.96629;436.0;2220.0;6012.0;0.4;5.0;1050.0;2;0
+principal;v58_original;mesmo_valor;sem_fricao;10;5;240.0;24.0;1.42857;280.0;210.0;846.0;0.5;10.0;240.0;2;0
+principal;v58_original;mesmo_valor;comparavel_win;10;5;160.0;16.0;1.25397;326.0;210.0;792.0;0.5;10.0;160.0;2;0
+principal;v58_original;mesmo_valor;principal;10;5;136.0;13.6;1.21184;333.2;210.0;792.0;0.5;10.0;136.0;2;0
+principal;v58_original;mesmo_valor;estresse;10;5;-80.0;-8.0;0.90476;504.0;210.0;726.0;0.5;10.0;-80.0;2;0
+principal;v58_original;grade_a0.5_s0.5;sem_fricao;10;5;40.0;4.0;1.10256;160.0;60.0;125.99999999999997;0.5;10.0;40.0;2;0
+principal;v58_original;grade_a0.5_s0.5;comparavel_win;10;5;40.0;4.0;1.10811;184.0;90.0;180.0;0.5;10.0;40.0;2;0
+principal;v58_original;grade_a0.5_s0.5;principal;10;5;16.0;1.6;1.04188;188.8;90.0;180.0;0.5;10.0;16.0;2;0
+principal;v58_original;grade_a0.5_s0.5;estresse;10;5;-60.0;-6.0;0.86047;196.0;120.0;185.99999999999997;0.5;10.0;-60.0;2;0
+principal;v58_original;grade_a0.5_s1;sem_fricao;10;7;310.0;31.0;2.10714;280.0;120.0;305.9999999999998;0.7;10.0;310.0;2;0
+principal;v58_original;grade_a0.5_s1;comparavel_win;10;6;10.0;1.0;1.02092;304.0;120.0;575.9999999999999;0.6;10.0;10.0;2;0
+principal;v58_original;grade_a0.5_s1;principal;10;6;-14.0;-1.4;0.97129;308.8;120.0;575.9999999999999;0.6;10.0;-14.0;2;0
+principal;v58_original;grade_a0.5_s1;estresse;10;6;-230.0;-23.0;0.65774;336.0;150.0;546.0;0.6;10.0;-230.0;2;0
+principal;v58_original;grade_a0.5_s2;sem_fricao;10;9;760.0;76.0;;0.0;180.0;521.9999999999999;0.9;10.0;760.0;2;0
+principal;v58_original;grade_a0.5_s2;comparavel_win;10;9;700.0;70.0;32.81818;22.0;240.0;792.0;0.9;10.0;700.0;2;0
+principal;v58_original;grade_a0.5_s2;principal;10;9;676.0;67.6;28.70492;24.4;240.0;792.0;0.9;10.0;676.0;2;0
+principal;v58_original;grade_a0.5_s2;estresse;10;9;610.0;61.0;13.70833;48.0;270.0;792.0;0.9;10.0;610.0;2;0
+principal;v58_original;grade_a1_s0.5;sem_fricao;10;5;410.0;41.0;2.05128;160.0;60.0;323.9999999999999;0.5;10.0;410.0;2;0
+principal;v58_original;grade_a1_s0.5;comparavel_win;10;4;180.0;18.0;1.39823;184.0;150.0;546.0;0.4;10.0;180.0;2;0
+principal;v58_original;grade_a1_s0.5;principal;10;4;156.0;15.6;1.33448;188.8;150.0;546.0;0.4;10.0;156.0;2;0
+principal;v58_original;grade_a1_s0.5;estresse;10;4;80.0;8.0;1.15152;196.0;150.0;546.0;0.4;10.0;80.0;2;0
+principal;v58_original;grade_a1_s2;sem_fricao;10;9;1300.0;130.0;66.0;20.0;780.0;2718.0;0.9;10.0;1300.0;2;0
+principal;v58_original;grade_a1_s2;comparavel_win;10;8;1010.0;101.0;9.85965;72.0;840.0;2718.0;0.8;10.0;1010.0;2;0
+principal;v58_original;grade_a1_s2;principal;10;8;986.0;98.6;9.29966;74.4;840.0;2718.0;0.8;10.0;986.0;2;0
+principal;v58_original;grade_a1_s2;estresse;9;7;828.0;92.0;5.98795;98.0;720.0;3588.000000000001;0.7777777777777778;9.0;828.0;2;0
+principal;v58_original;grade_a2_s0.5;sem_fricao;10;3;430.0;43.0;1.81132;280.0;360.0;546.0;0.3;10.0;430.0;2;0
+principal;v58_original;grade_a2_s0.5;comparavel_win;10;2;20.0;2.0;1.03247;410.0;360.0;606.0;0.2;10.0;20.0;2;0
+principal;v58_original;grade_a2_s0.5;principal;10;2;-4.0;-0.4;0.9937;422.0;360.0;606.0;0.2;10.0;-4.0;2;0
+principal;v58_original;grade_a2_s0.5;estresse;10;2;-100.0;-10.0;0.86188;392.0;360.0;546.0;0.2;10.0;-100.0;2;0
+principal;v58_original;grade_a2_s1;sem_fricao;10;4;390.0;39.0;1.55714;420.0;690.0;1559.9999999999982;0.4;10.0;390.0;2;0
+principal;v58_original;grade_a2_s1;comparavel_win;10;4;280.0;28.0;1.35806;478.0;660.0;1559.9999999999982;0.4;10.0;280.0;2;0
+principal;v58_original;grade_a2_s1;principal;10;4;256.0;25.6;1.32145;487.6;660.0;1559.9999999999982;0.4;10.0;256.0;2;0
+principal;v58_original;grade_a2_s1;estresse;10;3;-240.0;-24.0;0.79592;840.0;480.0;803.9999999999999;0.3;10.0;-240.0;2;0
+principal;v58_original;grade_a2_s2;sem_fricao;8;5;970.0;121.25;3.77143;300.0;1830.0;3168.0;0.625;8.0;970.0;2;0
+principal;v58_original;grade_a2_s2;comparavel_win;8;5;984.0;123.0;3.42365;334.0;1680.0;3653.9999999999995;0.625;8.0;984.0;2;0
+principal;v58_original;grade_a2_s2;principal;8;5;964.8;120.6;3.33495;338.8;1680.0;3653.9999999999995;0.625;8.0;964.8;2;0
+principal;v58_original;grade_a2_s2;estresse;8;5;866.0;108.25;2.827;376.0;1680.0;3653.9999999999995;0.625;8.0;866.0;2;0
+principal;scalper_v11_otimizada;mesmos_pontos;sem_fricao;7;3;150.0;21.42857;1.78947;170.0;420.0;420.0;0.42857142857142855;7.0;150.0;2;0
+principal;scalper_v11_otimizada;mesmos_pontos;comparavel_win;7;3;-4.0;-0.57143;0.98561;236.0;420.0;420.0;0.42857142857142855;7.0;-4.0;2;0
+principal;scalper_v11_otimizada;mesmos_pontos;principal;7;3;-20.8;-2.97143;0.92768;243.2;420.0;420.0;0.42857142857142855;7.0;-20.8;2;0
+principal;scalper_v11_otimizada;mesmos_pontos;estresse;3;0;-314.0;-104.66667;0.0;314.0;420.0;420.0;0.0;3.0;-314.0;2;0
+principal;scalper_v11_otimizada;mesmos_ticks;sem_fricao;7;3;290.0;41.42857;2.52632;170.0;420.0;420.0;0.42857142857142855;7.0;290.0;2;0
+principal;scalper_v11_otimizada;mesmos_ticks;comparavel_win;7;3;86.0;12.28571;1.30935;236.0;420.0;420.0;0.42857142857142855;7.0;86.0;2;0
+principal;scalper_v11_otimizada;mesmos_ticks;principal;7;3;69.2;9.88571;1.24061;243.2;420.0;420.0;0.42857142857142855;7.0;69.2;2;0
+principal;scalper_v11_otimizada;mesmos_ticks;estresse;3;0;-314.0;-104.66667;0.0;314.0;420.0;420.0;0.0;3.0;-314.0;2;0
+principal;scalper_v11_otimizada;mesmo_valor;sem_fricao;7;4;10.0;1.42857;1.05263;130.0;60.0;192.00000000000006;0.5714285714285714;7.0;10.0;2;0
+principal;scalper_v11_otimizada;mesmo_valor;comparavel_win;7;4;-44.0;-6.28571;0.7963;144.0;60.0;192.00000000000006;0.5714285714285714;7.0;-44.0;2;0
+principal;scalper_v11_otimizada;mesmo_valor;principal;7;4;-60.8;-8.68571;0.7276;148.8;60.0;192.00000000000006;0.5714285714285714;7.0;-60.8;2;0
+principal;scalper_v11_otimizada;mesmo_valor;estresse;7;4;-56.0;-8.0;0.71134;156.0;120.0;120.0;0.5714285714285714;7.0;-56.0;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s0.5;sem_fricao;7;5;130.0;18.57143;3.16667;30.0;60.0;60.0;0.7142857142857143;7.0;130.0;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s0.5;comparavel_win;7;2;-224.0;-32.0;0.25333;224.0;60.0;204.0000000000001;0.2857142857142857;7.0;-224.0;2;2
+principal;scalper_v11_otimizada;grade_a0.5_s0.5;principal;7;2;-240.8;-34.4;0.22821;240.8;60.0;204.0000000000001;0.2857142857142857;7.0;-240.8;2;2
+principal;scalper_v11_otimizada;grade_a0.5_s0.5;estresse;7;4;-156.0;-22.28571;0.36066;206.0;60.0;240.0000000000001;0.5714285714285714;7.0;-156.0;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s1;sem_fricao;7;4;-20.0;-2.85714;0.89474;130.0;60.0;192.00000000000006;0.5714285714285714;7.0;-20.0;2;1
+principal;scalper_v11_otimizada;grade_a0.5_s1;comparavel_win;7;4;-84.0;-12.0;0.61111;144.0;60.0;192.00000000000006;0.5714285714285714;7.0;-84.0;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s1;principal;7;4;-100.8;-14.4;0.54839;148.8;60.0;192.00000000000006;0.5714285714285714;7.0;-100.8;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s1;estresse;7;4;-106.0;-15.14286;0.45361;156.0;60.0;120.0;0.5714285714285714;7.0;-106.0;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s2;sem_fricao;7;5;120.0;17.14286;2.71429;50.0;60.0;420.0;0.7142857142857143;7.0;120.0;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s2;comparavel_win;7;4;-174.0;-24.85714;0.43137;264.0;60.0;312.00000000000006;0.5714285714285714;7.0;-174.0;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s2;principal;7;4;-190.8;-27.25714;0.3908;268.8;60.0;312.00000000000006;0.5714285714285714;7.0;-190.8;2;0
+principal;scalper_v11_otimizada;grade_a0.5_s2;estresse;7;4;-146.0;-20.85714;0.37607;168.0;60.0;348.00000000000006;0.5714285714285714;7.0;-146.0;2;0
+principal;scalper_v11_otimizada;grade_a1_s0.5;sem_fricao;7;4;30.0;4.28571;1.17647;140.0;60.0;204.0000000000001;0.5714285714285714;7.0;30.0;2;0
+principal;scalper_v11_otimizada;grade_a1_s0.5;comparavel_win;7;2;-204.0;-29.14286;0.32;216.0;60.0;240.0000000000001;0.2857142857142857;7.0;-204.0;2;2
+principal;scalper_v11_otimizada;grade_a1_s0.5;principal;7;2;-220.8;-31.54286;0.29231;223.2;60.0;240.0000000000001;0.2857142857142857;7.0;-220.8;2;2
+principal;scalper_v11_otimizada;grade_a1_s0.5;estresse;7;4;-136.0;-19.42857;0.44262;206.0;120.0;240.0000000000001;0.5714285714285714;7.0;-136.0;2;1
+principal;scalper_v11_otimizada;grade_a1_s2;sem_fricao;7;4;10.0;1.42857;1.05263;170.0;60.0;420.0;0.5714285714285714;7.0;10.0;2;0
+principal;scalper_v11_otimizada;grade_a1_s2;comparavel_win;7;4;-134.0;-19.14286;0.56209;264.0;120.0;312.00000000000006;0.5714285714285714;7.0;-134.0;2;0
+principal;scalper_v11_otimizada;grade_a1_s2;principal;7;4;-150.8;-21.54286;0.51852;268.8;120.0;312.00000000000006;0.5714285714285714;7.0;-150.8;2;0
+principal;scalper_v11_otimizada;grade_a1_s2;estresse;7;4;-96.0;-13.71429;0.58974;166.0;120.0;348.00000000000006;0.5714285714285714;7.0;-96.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s0.5;sem_fricao;7;3;40.0;5.71429;1.2;170.0;60.0;276.0000000000001;0.42857142857142855;7.0;40.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s0.5;comparavel_win;7;1;-264.0;-37.71429;0.22807;264.0;60.0;276.0000000000001;0.14285714285714285;7.0;-264.0;2;1
+principal;scalper_v11_otimizada;grade_a2_s0.5;principal;7;1;-280.8;-40.11429;0.21212;280.8;60.0;276.0000000000001;0.14285714285714285;7.0;-280.8;2;1
+principal;scalper_v11_otimizada;grade_a2_s0.5;estresse;7;3;-146.0;-20.85714;0.5;254.0;120.0;240.0000000000001;0.42857142857142855;7.0;-146.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s1;sem_fricao;7;3;-10.0;-1.42857;0.96;190.0;60.0;228.00000000000006;0.42857142857142855;7.0;-10.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s1;comparavel_win;7;2;-204.0;-29.14286;0.43333;288.0;120.0;228.00000000000006;0.2857142857142857;7.0;-204.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s1;principal;7;2;-220.8;-31.54286;0.40645;297.6;120.0;228.00000000000006;0.2857142857142857;7.0;-220.8;2;0
+principal;scalper_v11_otimizada;grade_a2_s1;estresse;4;0;-302.0;-75.5;0.0;302.0;150.0;222.0;0.0;4.0;-302.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s2;sem_fricao;7;4;130.0;18.57143;1.68421;170.0;120.0;420.0;0.5714285714285714;7.0;130.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s2;comparavel_win;7;3;-104.0;-14.85714;0.69231;296.0;240.0;420.0;0.42857142857142855;7.0;-104.0;2;0
+principal;scalper_v11_otimizada;grade_a2_s2;principal;3;0;-303.2;-101.06667;0.0;303.2;240.0;384.0;0.0;3.0;-303.2;2;0
+principal;scalper_v11_otimizada;grade_a2_s2;estresse;7;2;-216.0;-30.85714;0.4;292.0;240.0;420.0;0.2857142857142857;7.0;-216.0;2;0
+sem_historico_anterior;v58_original;mesmos_pontos;principal;2;0;-528.8;-264.4;0.0;528.8;10020.0;11556.0;0.0;2.0;-528.8;2;0
+sem_historico_anterior;v58_original;mesmos_ticks;principal;4;2;1202.4;300.6;4.09259;388.8;2550.0;6534.000000000001;0.5;4.0;1202.4;2;0
+sem_historico_anterior;v58_original;mesmo_valor;principal;10;6;446.0;44.6;1.91468;333.2;270.0;1031.9999999999995;0.6;10.0;446.0;2;0
+sem_historico_anterior;v58_original;grade_a0.5_s0.5;principal;10;5;26.0;2.6;1.06989;102.0;120.0;221.99999999999986;0.5;10.0;26.0;2;0
+sem_historico_anterior;v58_original;grade_a0.5_s1;principal;10;7;216.0;21.6;1.64826;154.4;120.0;575.9999999999999;0.7;10.0;216.0;2;0
+sem_historico_anterior;v58_original;grade_a0.5_s2;principal;10;9;676.0;67.6;28.70492;24.4;240.0;1025.9999999999995;0.9;10.0;676.0;2;0
+sem_historico_anterior;v58_original;grade_a1_s0.5;principal;10;4;166.0;16.6;1.36372;182.0;180.0;546.0;0.4;10.0;166.0;2;0
+sem_historico_anterior;v58_original;grade_a1_s2;principal;9;8;1060.4;117.82222;24.88288;44.4;720.0;2736.0;0.8888888888888888;9.0;1060.4;2;0
+sem_historico_anterior;v58_original;grade_a2_s0.5;principal;10;2;6.0;0.6;1.0096;506.4;360.0;606.0;0.2;10.0;6.0;2;0
+sem_historico_anterior;v58_original;grade_a2_s1;principal;9;4;410.4;45.6;1.63925;487.6;780.0;2100.000000000001;0.4444444444444444;9.0;410.4;2;0
+sem_historico_anterior;v58_original;grade_a2_s2;principal;7;5;1039.2;148.45714;4.0673;338.8;1980.0;3912.000000000001;0.7142857142857143;7.0;1039.2;2;0
+sem_historico_anterior;scalper_v11_otimizada;mesmos_pontos;principal;7;3;-20.8;-2.97143;0.92768;243.2;420.0;420.0;0.42857142857142855;7.0;-20.8;2;0
+sem_historico_anterior;scalper_v11_otimizada;mesmos_ticks;principal;7;3;69.2;9.88571;1.24061;243.2;420.0;420.0;0.42857142857142855;7.0;69.2;2;0
+sem_historico_anterior;scalper_v11_otimizada;mesmo_valor;principal;7;4;-60.8;-8.68571;0.7276;148.8;60.0;192.00000000000006;0.5714285714285714;7.0;-60.8;2;0
+sem_historico_anterior;scalper_v11_otimizada;grade_a0.5_s0.5;principal;7;2;-240.8;-34.4;0.22821;240.8;60.0;204.0000000000001;0.2857142857142857;7.0;-240.8;2;2
+sem_historico_anterior;scalper_v11_otimizada;grade_a0.5_s1;principal;7;4;-100.8;-14.4;0.54839;148.8;60.0;192.00000000000006;0.5714285714285714;7.0;-100.8;2;0
+sem_historico_anterior;scalper_v11_otimizada;grade_a0.5_s2;principal;7;4;-190.8;-27.25714;0.3908;268.8;60.0;312.00000000000006;0.5714285714285714;7.0;-190.8;2;0
+sem_historico_anterior;scalper_v11_otimizada;grade_a1_s0.5;principal;7;2;-220.8;-31.54286;0.29231;223.2;60.0;240.0000000000001;0.2857142857142857;7.0;-220.8;2;2
+sem_historico_anterior;scalper_v11_otimizada;grade_a1_s2;principal;7;4;-150.8;-21.54286;0.51852;268.8;120.0;312.00000000000006;0.5714285714285714;7.0;-150.8;2;0
+sem_historico_anterior;scalper_v11_otimizada;grade_a2_s0.5;principal;7;1;-280.8;-40.11429;0.21212;280.8;60.0;276.0000000000001;0.14285714285714285;7.0;-280.8;2;1
+sem_historico_anterior;scalper_v11_otimizada;grade_a2_s1;principal;7;2;-220.8;-31.54286;0.40645;297.6;120.0;228.00000000000006;0.2857142857142857;7.0;-220.8;2;0
+sem_historico_anterior;scalper_v11_otimizada;grade_a2_s2;principal;3;0;-303.2;-101.06667;0.0;303.2;240.0;384.0;0.0;3.0;-303.2;2;0
+diagnostico_lacunas;v58_original;mesmos_pontos;principal;7;3;739.2;105.6;1.73362;703.2;8400.0;13392.0;0.42857142857142855;2.3333333333333335;246.4;2;0
+diagnostico_lacunas;v58_original;mesmo_valor;principal;18;8;-299.2;-16.62222;0.7928;473.2;630.0;1278.0;0.4444444444444444;6.0;-99.73333333333333;2;0
+diagnostico_lacunas;scalper_v11_otimizada;mesmos_pontos;principal;1;0;-64.4;-64.4;0.0;64.4;420.0;420.0;0.0;0.3333333333333333;-21.46666666666667;2;0
+diagnostico_lacunas;scalper_v11_otimizada;mesmo_valor;principal;1;1;35.6;35.6;;0.0;60.0;60.0;1.0;0.3333333333333333;11.866666666666667;2;0
+
+===== cobertura.csv =====
+pregao;barras;inicio;fim;lacunas_internas;ausentes_na_janela_09h00_18h29;negocios;contratos;mediana_trades;barras_trades_ge_100;barras_trades_ge_400;vwap_acumulada_compativel
+2026-09-01;4;13:20;14:37;74;566;4;5;1.0;0;0;4
+2026-09-02;26;10:52;17:27;370;544;45;57;1.0;0;0;26
+2026-09-03;20;09:12;15:45;374;550;26;27;1.0;0;0;20
+2026-09-04;7;09:30;18:19;523;563;8;8;1.0;0;0;7
+2026-09-08;9;09:51;13:58;239;561;11;19;1.0;0;0;9
+2026-09-10;5;09:14;17:19;481;565;5;5;1.0;0;0;5
+2026-09-11;14;09:14;15:51;384;556;17;17;1.0;0;0;14
+2026-09-14;7;09:03;12:09;180;563;9;9;1.0;0;0;7
+2026-09-15;1;09:35;09:35;0;569;1;1;1.0;0;0;1
+2026-09-17;2;10:41;18:28;466;568;3;3;1.5;0;0;2
+2026-09-18;1;10:10;10:10;0;569;1;1;1.0;0;0;1
+2026-09-21;1;17:55;17:55;0;569;1;1;1.0;0;0;1
+2026-09-22;9;09:08;16:37;441;561;9;9;1.0;0;0;9
+2026-09-23;22;09:00;18:27;546;548;24;24;1.0;0;0;22
+2026-09-25;6;11:41;18:24;398;564;6;6;1.0;0;0;6
+2026-09-28;10;09:41;17:14;444;560;17;19;1.5;0;0;10
+2026-09-29;2;17:14;17:48;33;568;2;2;1.0;0;0;2
+2026-09-30;4;15:03;17:52;166;566;4;4;1.0;0;0;4
+2026-10-01;12;09:02;16:29;436;558;18;18;1.0;0;0;12
+2026-10-02;6;09:30;12:07;152;564;10;11;1.0;0;0;6
+2026-10-05;61;09:03;18:23;500;509;251;423;1.0;1;0;61
+2026-10-06;60;09:10;18:20;491;510;97;133;1.0;0;0;60
+2026-10-07;39;09:00;18:21;523;531;76;98;1.0;0;0;39
+2026-10-08;28;09:04;18:25;534;542;99;186;1.0;0;0;28
+2026-10-09;27;09:00;18:22;536;543;102;145;1.0;0;0;27
+2026-10-13;26;09:03;18:16;528;544;62;116;1.0;0;0;26
+2026-10-14;23;09:30;18:20;508;547;76;76;1.0;0;0;23
+2026-10-15;19;09:24;18:11;509;551;51;58;1.0;0;0;19
+2026-10-16;23;09:03;18:29;544;547;54;59;1.0;0;0;23
+2026-10-19;24;09:04;18:29;542;546;57;75;1.0;0;0;24
+2026-10-20;30;09:00;17:47;498;540;37;94;1.0;0;0;30
+2026-10-21;15;09:14;17:48;500;555;24;41;1.0;0;0;15
+2026-10-22;41;09:10;18:25;515;529;122;152;1.0;0;0;41
+2026-10-23;57;09:01;18:21;504;513;99;307;1.0;0;0;57
+2026-10-26;141;09:06;18:26;420;429;347;683;1.0;0;0;141
+2026-10-27;120;09:05;18:25;441;450;727;2856;2.0;0;0;120
+2026-10-28;79;09:01;17:08;409;491;465;2173;2.0;0;0;79
+2026-10-29;117;09:02;18:19;441;453;578;1630;1.0;0;0;117
+2026-10-30;204;09:00;18:25;362;366;1143;3732;2.0;0;0;204
+2026-11-03;305;09:00;18:29;265;265;1110;1824;2.0;0;0;305
+2026-11-04;371;09:00;18:29;199;199;1865;2680;3.0;0;0;371
+2026-11-05;393;09:00;18:29;177;177;3197;6890;3.0;7;0;393
+2026-11-06;359;09:00;18:29;211;211;2406;3982;3.0;3;0;359
+2026-11-09;344;09:00;18:29;226;226;1468;2480;3.0;0;0;344
+2026-11-10;420;09:00;18:29;150;150;3057;5531;4.0;1;0;420
+2026-11-11;326;09:00;18:29;244;244;1739;2904;3.0;0;0;326
+2026-11-12;444;09:00;18:29;126;126;2824;5779;4.0;0;0;444
+2026-11-13;391;09:00;18:29;179;179;2332;5661;3.0;1;0;391
+2026-11-16;490;09:00;18:29;80;80;4115;10784;5.0;2;0;490
+2026-11-17;465;09:00;18:29;105;105;5514;14310;6.0;6;0;465
+2026-11-18;504;09:00;18:29;66;66;5031;10898;6.0;2;0;504
+2026-11-19;532;09:00;18:29;38;38;9238;19010;10.0;10;0;532
+2026-11-23;556;09:00;18:29;14;14;9709;16833;11.0;7;0;556
+2026-11-24;545;09:00;18:29;25;25;15282;34508;12.0;25;2;545
+2026-11-25;559;09:00;18:29;11;11;16104;39113;16.0;24;1;559
+2026-11-26;564;09:00;18:29;6;6;28184;123022;29.5;56;8;564
+2026-11-27;560;09:04;18:29;6;10;55513;312367;77.0;196;6;560
+2026-11-30;570;09:00;18:29;0;0;977270;3583501;1376.0;568;525;570
+
+===== estabilidade.csv =====
+pregao;retornos_pareados;wdo_mediana_abs_bps;wdo_realizada_bps;wdo_mediana_abs_ticks;wdo_mediana_abs_reais_por_contrato;win_mediana_abs_bps;win_realizada_bps;win_mediana_abs_ticks;win_mediana_abs_reais_por_contrato
+2026-11-25;541;2.5468;106.87362;3.0;15.0;2.98009;116.94023;10.0;10.0
+2026-11-26;550;2.58298;113.13146;3.0;15.0;2.87018;172.20721;10.0;10.0
+2026-11-27;553;2.69651;137.40713;3.0;15.0;3.6675;177.35812;13.0;13.0
+
+===== PAR?METROS EFETIVOS E RASTREABILIDADE =====
+{
+  "sha_executado": "d67991fe40ef6d5dd66e9348ad084a755547b772",
+  "aquecimento": {
+    "inicio": "2026-11-27T17:04:00",
+    "fim": "2026-11-27T18:29:00",
+    "barras_esperadas": 86,
+    "barras_observadas": 86,
+    "minutos_faltantes": 0,
+    "timestamps_duplicados": 0,
+    "continua": true
+  },
+  "entradas_privadas_sha256": {
+    "principal": "9e7bc5c06ede10fbcbdb89b0203faa4b1ab52f84b7dcd038e61923bc8d531525",
+    "sem_historico_anterior": "19e06ad363e27673a779f91a89e39d04fbe17057220232953271f607df8dc34c",
+    "diagnostico_lacunas": "90a756f4a47a98adf4f3d785a91953341a2e543872b08cb49752169fce226769"
+  },
+  "configuracoes": {
+    "v58_original": {
+      "fonte": "estrategias/execucao/Modelo_Unificado_v5_8.ntsl",
+      "sha256": "16ee74d277add73798e26cd9d2653d26b7b375eac37c9d23455dd64b3662b20a",
+      "variantes": {
+        "mesmos_pontos": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 350.0,
+          "p_alvo_pontos": 400.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 50.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "mesmos_ticks": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 35.0,
+          "p_alvo_pontos": 40.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 5.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "mesmo_valor": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 7.0,
+          "p_alvo_pontos": 8.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a0.5_s0.5": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 3.5,
+          "p_alvo_pontos": 4.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a0.5_s1": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 7.0,
+          "p_alvo_pontos": 4.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a0.5_s2": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 14.0,
+          "p_alvo_pontos": 4.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a1_s0.5": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 3.5,
+          "p_alvo_pontos": 8.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a1_s2": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 14.0,
+          "p_alvo_pontos": 8.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a2_s0.5": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 3.5,
+          "p_alvo_pontos": 16.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a2_s1": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 7.0,
+          "p_alvo_pontos": 16.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a2_s2": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 14.0,
+          "p_alvo_pontos": 16.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        }
+      }
+    },
+    "scalper_v11_otimizada": {
+      "fonte": "estrategias/execucao/modelo_scalper_v1_1.ntsl",
+      "sha256": "64d74abc6dda857582351fd8c797d1801a457fc4cc40b95c6c1d754a1899cf0c",
+      "variantes": {
+        "mesmos_pontos": {
+          "p_alvopontos": 100.0,
+          "p_stoppontos": 150.0,
+          "p_offsetstop": 10.0,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "mesmos_ticks": {
+          "p_alvopontos": 10.0,
+          "p_stoppontos": 15.0,
+          "p_offsetstop": 1.0,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "mesmo_valor": {
+          "p_alvopontos": 2.0,
+          "p_stoppontos": 3.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a0.5_s0.5": {
+          "p_alvopontos": 1.0,
+          "p_stoppontos": 1.5,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a0.5_s1": {
+          "p_alvopontos": 1.0,
+          "p_stoppontos": 3.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a0.5_s2": {
+          "p_alvopontos": 1.0,
+          "p_stoppontos": 6.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a1_s0.5": {
+          "p_alvopontos": 2.0,
+          "p_stoppontos": 1.5,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a1_s2": {
+          "p_alvopontos": 2.0,
+          "p_stoppontos": 6.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a2_s0.5": {
+          "p_alvopontos": 4.0,
+          "p_stoppontos": 1.5,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a2_s1": {
+          "p_alvopontos": 4.0,
+          "p_stoppontos": 3.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a2_s2": {
+          "p_alvopontos": 4.0,
+          "p_stoppontos": 6.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        }
+      }
+    }
+  },
+  "regras_congeladas": {
+    "custo_por_contrato_lado": 0.5,
+    "slippage_ticks": 1,
+    "limite_exige_ultrapassar": false,
+    "ordem_so_proxima_barra": true,
+    "historico_continuo": true,
+    "latencia_barras": 0,
+    "motor_ticks": false,
+    "latencia_ticks_ms": 0,
+    "lacuna_ticks_ms": 5000,
+    "volume_financeiro_ntsl": true,
+    "agressao_por_barra": false,
+    "agressao_referencia_injetada": true,
+    "vwap_continuo_lacunas": true,
+    "protecao_no_candle_entrada": false,
+    "rastrear_ordens": false,
+    "avaliacao_pos_preenchimento": false,
+    "historico_continuo_lacunas": false,
+    "entrada_mercado_atraves_lacuna": false,
+    "protecoes_ate_cancelar": false,
+    "ajuste_tick_saidas_venda": false
+  }
+}
