@@ -2,7 +2,7 @@
 
 [Ver cronograma de entrega · 25/11 a 04/12/2026](CRONOGRAMA_ENTREGA.md)
 
-**Estado em 28/11/2026 — Simulador 65/100 · Estratégias 35/100 (v5.8 OHLC: 51,7% · Scalper v1.1: 59,0% em 20 pregões conhecidos) · Dados 60/100.**
+**Estado em 30/11/2026 — Simulador 65/100 · Estratégias 35/100 (v5.8 OHLC: 51,7% · Scalper v1.1: 59,0% em 20 pregões conhecidos) · Dados 60/100.**
 
 O eixo X segue a ordem das rodadas. O eixo Y vai de 0 (nenhum trabalho) a 100 (objetivo demonstrado). As notas são estimativas por marcos com evidência. Os números de operações da tabela se referem a cada rodada e podem reutilizar os mesmos pregões. As datas indicam a publicação das evidências no fuso America/Sao_Paulo. A rodada zero é uma referência sem data de publicação associada.
 
@@ -19,11 +19,11 @@ config:
 ---
 xychart-beta
   title "Evolução por rodada"
-  x-axis "Rodadas de validação" [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+  x-axis "Rodadas de validação" [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
   y-axis "Avanço" 0 --> 100
-  line [0, 20, 35, 45, 50, 55, 60, 60, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65]
-  line [0, 15, 25, 30, 30, 30, 30, 30, 30, 30, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
-  line [0, 30, 40, 45, 50, 50, 55, 55, 55, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+  line [0, 20, 35, 45, 50, 55, 60, 60, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65]
+  line [0, 15, 25, 30, 30, 30, 30, 30, 30, 30, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
+  line [0, 30, 40, 45, 50, 50, 55, 55, 55, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
 ```
 
 | Rodada | Publicação | Marco | Simulador | Estratégias (progresso e acerto) | Dados | Evidência e operações |
@@ -49,6 +49,7 @@ xychart-beta
 | 18 | 24/11/2026 | Busca genética WINZ26 | 65 | 35 · Scalper v1.1 59,0% (49/83, exploratório) | 60 | 20 versões e 1.228 avaliações. Melhor candidato de 1 min e 2 contratos fez −R$ 58 em 20 pregões conhecidos. Reserva inédita preservada. [Relatório](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/4b195d9c6a0e3fd8e2e92eda71c0827dd9870cb5/docs/colaboracao/evidencias/WINZ26_ag_rodada18_v1/README.md) |
 | 19 | 25/11/2026 | Perfis congelados e diagnóstico WINZ26 | 65 | 35 · v5.8 51,7% (76/147) · Scalper v1.1 59,0% (49/83) | 60 | Em 20 conhecidos, v5.8 original R$ 1.902 e Scalper −R$ 58. Diagnóstico v5.8 otimizada −R$ 2.022 (86 operações). Reserva 23/11 só OHLC, sem replay. [Evidências](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/dda2cff06801218e8768e4e255295b683e3b18c1/docs/colaboracao/evidencias/WINZ26_congelamento_rodada19_v1/README.md) |
 | 20 | 28/11/2026 | Piloto descritivo WINZ26 | 65 | 35 · v5.8 30,0% (3/10) · Scalper v1.1 87,5% (7/8) | 60 | Em 24/11, v5.8 original −R$ 676 e Scalper +R$ 142. Aquecimento em 23/11. As duas datas ficam fora da futura validação formal. [Resultado do piloto](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/375b265796dfa364f90fd7f811e3fefbbc06bcb9/docs/colaboracao/evidencias/WINZ26_piloto_rodada20_v1/README.md) |
+| 21 | 30/11/2026 | Teste exploratório WDOZ26 | 65 | 35 · um pregão completo no WDO | 60 | 114 replays de sensibilidade. Em 30/11, mesmos ticks: v5.8 +R$ 1.128 (5 operações), Scalper v1.1 +R$ 69,20 (7). As notas permanecem. [Resultados WDOZ26](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/726fdf9fc3e281b1405149d7c19ada354d6b0b76/docs/colaboracao/evidencias/WDOZ26_teste_exploratorio_20261130_v1/README.md) |
 
 ## Cálculo da taxa de acerto
 
