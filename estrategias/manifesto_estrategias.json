@@ -165,6 +165,12 @@
       "origem_relativa": "execucao/Modelo_Unificado_v5_8.ntsl"
     },
     {
+      "arquivo": "execucao/modelo_wdo_vwap_v1_0.ntsl",
+      "sha256": "56afc595cc76730b168f8cce01cf1b5530822470c0955c9a7d988956cdb94f40",
+      "bytes": 3911,
+      "origem_relativa": "pesquisa_wdo_rodada26"
+    },
+    {
       "arquivo": "indicadores/indicador_coleta_reserva_winz26_1min_v1_0.ntsl",
       "sha256": "b3a37c45bf9e04a15c6a833f32025752346be36c7f7b6a434b1918353aa1abcb",
       "bytes": 577,

@@ -4,14 +4,25 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from estrategia import source_text
+from estrategia import Engine, source_text
 from ntsl import compile_ntsl
-from tools.estudo_exploratorio_wdo import StudyEngine, input_frame
+from tools.estudo_exploratorio_wdo import input_frame
 from tools.inventario_rodada19 import save
 from tools.rodada19 import digest, read_json, totals
 from tools.rodada22_wdo_ag import head, load_source
 from tools.wdo_busca_conservadora import COSTS
 from tools.wdo_preco_medio import aggregate
+
+
+class DailyAmbiguityEngine(Engine):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.ambiguities_by_day = Counter()
+
+    def process_orders(self, *args, **kwargs):
+        previous = self.ambiguities
+        super().process_orders(*args, **kwargs)
+        self.ambiguities_by_day[self.days[self.row]] += self.ambiguities - previous
 
 
 def summarize(days, operations, metrics, target):
@@ -36,9 +47,9 @@ def summarize(days, operations, metrics, target):
     )
 
 
-def replay(program, frame, asset, settings, rules, days):
-    engine = StudyEngine(program, frame, asset["tick_pontos"], settings, asset["segundos"],
-                         asset["reais_por_ponto_contrato"], regras=rules)
+def replay(program, frame, asset, settings, rules, days, *, series_data=None):
+    engine = DailyAmbiguityEngine(program, frame, asset["tick_pontos"], settings, asset["segundos"],
+                         asset["reais_por_ponto_contrato"], regras=rules, series_data=series_data)
     engine.run(record_trace=False)
     campaigns = defaultdict(list)
 
