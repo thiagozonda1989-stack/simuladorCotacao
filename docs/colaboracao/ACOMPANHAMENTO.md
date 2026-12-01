@@ -19,11 +19,11 @@ config:
 ---
 xychart-beta
   title "Evolução por rodada"
-  x-axis "Rodadas de validação" [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+  x-axis "Rodadas de validação" [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
   y-axis "Avanço" 0 --> 100
-  line [0, 20, 35, 45, 50, 55, 60, 60, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65]
-  line [0, 15, 25, 30, 30, 30, 30, 30, 30, 30, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
-  line [0, 30, 40, 45, 50, 50, 55, 55, 55, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+  line [0, 20, 35, 45, 50, 55, 60, 60, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65, 65]
+  line [0, 15, 25, 30, 30, 30, 30, 30, 30, 30, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35]
+  line [0, 30, 40, 45, 50, 50, 55, 55, 55, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
 ```
 
 | Rodada | Publicação | Marco | Simulador | Estratégias (progresso e acerto) | Dados | Evidência e operações |
@@ -50,6 +50,7 @@ xychart-beta
 | 19 | 25/11/2026 | Perfis congelados e diagnóstico WINZ26 | 65 | 35 · v5.8 51,7% (76/147) · Scalper v1.1 59,0% (49/83) | 60 | Em 20 conhecidos, v5.8 original R$ 1.902 e Scalper −R$ 58. Diagnóstico v5.8 otimizada −R$ 2.022 (86 operações). Reserva 23/11 só OHLC, sem replay. [Evidências](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/dda2cff06801218e8768e4e255295b683e3b18c1/docs/colaboracao/evidencias/WINZ26_congelamento_rodada19_v1/README.md) |
 | 20 | 28/11/2026 | Piloto descritivo WINZ26 | 65 | 35 · v5.8 30,0% (3/10) · Scalper v1.1 87,5% (7/8) | 60 | Em 24/11, v5.8 original −R$ 676 e Scalper +R$ 142. Aquecimento em 23/11. As duas datas ficam fora da futura validação formal. [Resultado do piloto](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/375b265796dfa364f90fd7f811e3fefbbc06bcb9/docs/colaboracao/evidencias/WINZ26_piloto_rodada20_v1/README.md) |
 | 21 | 30/11/2026 | Teste exploratório WDOZ26 | 65 | 35 · um pregão completo no WDO | 60 | 114 replays de sensibilidade. Em 30/11, mesmos ticks: v5.8 +R$ 1.128 (5 operações), Scalper v1.1 +R$ 69,20 (7). As notas permanecem. [Resultados WDOZ26](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/726fdf9fc3e281b1405149d7c19ada354d6b0b76/docs/colaboracao/evidencias/WDOZ26_teste_exploratorio_20261130_v1/README.md) |
+| 22 | 30/11/2026 | Calibração genética WDOZ26 | 65 | 35 | 60 | 735 combinações únicas. Em 30/11, os candidatos com dois contratos fizeram R$ 1.270,40 (6/9) e R$ 464,00 (4/15). Na tarde, ambos perderam. [Relatório](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/b9b756cc796db497fd0efd54dca9716a12ae1517/docs/colaboracao/evidencias/WDOZ26_ag_20261130_v1/README.md) |
 
 ## Cálculo da taxa de acerto
 
