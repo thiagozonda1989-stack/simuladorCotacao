@@ -15,14 +15,14 @@ from tools.rodada22_wdo_ag import head, load_source, verified_session, with_wind
 PROFILE = "v58_original"
 
 
-def aggregate(engine, frame, day):
+def aggregate(engine, frame, day, *, on_operation=None):
     opened = []
     campaigns = []
     exits = Counter()
     moves = []
     peaks = Counter()
     for fill in engine.fills:
-        if fill["pregao"] != day:
+        if day is not None and fill["pregao"] != day:
             raise ValueError("Houve ordem durante o aquecimento.")
         if fill["acao"] in {"long", "short"}:
             opened.append(fill)
@@ -30,6 +30,8 @@ def aggregate(engine, frame, day):
         if not opened or fill["posicao"] != 0 or sum(e["quantidade"] for e in opened) != fill["quantidade"]:
             raise ValueError("Zeragem integral ou quantidade inesperada.")
         start = opened[0]
+        if start["pregao"] != fill["pregao"]:
+            raise ValueError("Operacao atravessou o pregao.")
         seconds = (frame["timestamp"].iat[fill["barra"]-1]
                    - frame["timestamp"].iat[start["barra"]-1]).total_seconds()
         net = sum(e["liquido_reais"] for e in opened) + fill["liquido_reais"]
@@ -38,7 +40,13 @@ def aggregate(engine, frame, day):
         if len(opened) > 1:
             direction = 1 if start["acao"] == "long" else -1
             moves.append(direction * (start["preco"] - average))
-        campaigns.append(dict(centavos=round(net * 100), segundos=seconds))
+        campaign = dict(centavos=round(net * 100), segundos=seconds)
+        campaigns.append(campaign)
+        if on_operation is not None:
+            on_operation(fill["pregao"], campaign | {
+                "quantidade": quantity, "reforcos": len(opened) - 1,
+                "zeragem_fim": fill["ordem"] == "fim_pregao",
+            })
         peaks[quantity] += 1
         exits[fill["tipo"]] += 1
         opened.clear()
