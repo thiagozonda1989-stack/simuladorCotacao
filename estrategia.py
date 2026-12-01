@@ -136,6 +136,7 @@ class ExecutionRules:
     entrada_mercado_atraves_lacuna: bool = False
     protecoes_ate_cancelar: bool = False
     ajuste_tick_saidas_venda: bool = False
+    reforco_posicao_na_abertura: bool = False
 
     def __post_init__(self):
         for value in (self.latencia_ticks_ms, self.lacuna_ticks_ms):
@@ -159,6 +160,11 @@ class ExecutionRules:
             raise ValueError("A proteção no candle da entrada só se aplica ao motor OHLC.")
         if self.avaliacao_pos_preenchimento and (self.motor_ticks or self.protecao_no_candle_entrada):
             raise ValueError("A avaliação pós-preenchimento exige OHLC e substitui a proteção no candle da entrada.")
+        if self.reforco_posicao_na_abertura and (
+                not self.avaliacao_pos_preenchimento or not self.ordem_so_proxima_barra
+                or self.latencia_barras):
+            raise ValueError("--reforco-posicao-na-abertura exige avaliação pós-preenchimento, "
+                             "ordens na próxima barra e latência adicional zero.")
         if type(self.latencia_barras) is not int or self.latencia_barras < 0:
             raise ValueError("A latência adicional deve ser um inteiro não negativo em barras.")
         for value in (self.custo_por_contrato_lado, self.slippage_ticks):
@@ -170,7 +176,7 @@ class ExecutionRules:
                       self.vwap_continuo_lacunas, self.protecao_no_candle_entrada,
                       self.rastrear_ordens, self.avaliacao_pos_preenchimento,
                       self.historico_continuo_lacunas, self.entrada_mercado_atraves_lacuna,
-                      self.protecoes_ate_cancelar, self.ajuste_tick_saidas_venda):
+                      self.protecoes_ate_cancelar, self.ajuste_tick_saidas_venda, self.reforco_posicao_na_abertura):
             if type(value) is not bool:
                 raise ValueError("As regras de execução devem ser booleanas.")
 
@@ -721,6 +727,43 @@ class Engine:
                 return True
         return False
 
+    def reinforce_at_open(self):
+        """Aceita um reforço a mercado cercado por proteções eleg?veis na abertura."""
+        direction = 1 if self.position > 0 else -1
+        action = "long" if direction > 0 else "short"
+        eligible = [(key, order) for key, order in self.orders.items()
+                    if order.eligible_at <= self.row]
+        additions = [(key, order) for key, order in eligible
+                     if order.action == action and order.kind == "market"]
+        if not additions:
+            return
+        for key, _ in additions:
+            self.orders.pop(key)
+        key, order = additions[0]
+        opening = self.series("open")
+        fill = self.slipped(opening, direction > 0)
+        exits = [item for _, item in eligible if self.is_position_protection(item)]
+        stops = [item for item in exits if item.kind == "stop"
+                 and item.quantity >= abs(self.position)]
+        other_order = any(other_key != key and not self.is_position_protection(item)
+                          for other_key, item in eligible)
+        stop_blocks = not stops or any(item.triggered
+                                       or direction * (opening - item.price) <= 0
+                                       or direction * (fill - item.price) <= 0 for item in stops)
+        target_blocks = any(item.kind == "limit" and
+                            self.match(item, opening, opening, opening) is not None for item in exits)
+        if (len(additions) != 1 or other_order or stop_blocks or target_blocks
+                or direction * (self.basis - fill) <= 0):
+            for key, order in additions:
+                self.audit_order("reforco_rejeitado_abertura", order, key)
+            return
+        self.execute(order, fill)
+        # O stop anterior é a cobertura de conting?ncia se a avaliação só
+        # solicitar zeragem. A posição e os preços usados no NTSL já s?o reais.
+        for item in exits:
+            item.quantity = item.requested_quantity = abs(self.position)
+        self.protect_at_open(process_now=False)
+
     def process_orders(self, only_keys=None):
         o,h,l = (self.series(name) for name in ("open","high","low"))
         if (only_keys is None and self.rules.protecoes_ate_cancelar and self.rules.ordem_so_proxima_barra
@@ -828,7 +871,7 @@ class Engine:
         except (ValueError,TypeError,OverflowError,ZeroDivisionError,RecursionError) as error:
             raise NTSLError(f"Barra {self.row+1}, pregão {self.days[self.row]}: {error}") from error
 
-    def protect_at_open(self):
+    def protect_at_open(self, process_now=True):
         row = self.row
         values, arrays, rolling, orders = self.values, self.arrays, self.rolling, self.orders
         # A avaliação adicional lê a última barra fechada. Seus escalares
@@ -852,7 +895,8 @@ class Engine:
             self.values, self.arrays, self.rolling, self.orders = values, arrays, rolling, orders
         if protections:
             self.orders.update(protections)
-            self.process_orders(protections)
+            if process_now:
+                self.process_orders(protections)
 
     def run(self, record_trace=True, on_progress=None, checkpoint=None, safe_point=None):
         self.checkpoint = checkpoint
@@ -894,6 +938,8 @@ class Engine:
                     self.logs.append((row+1, message))
             position_before_orders = self.position
             fills_before_orders = len(self.fills)
+            if self.rules.reforco_posicao_na_abertura and position_before_orders:
+                self.reinforce_at_open()
             self.process_orders()
             opening_fills = self.fills[fills_before_orders:]
             opened_by_market_at_open = (
@@ -1018,6 +1064,8 @@ def run_strategy(csv, source, output, seconds, format_name, tick, overrides=None
         summary["ajustes_tick_saidas_venda"] = engine.tick_adjustments
     else:
         del summary["regras_execucao"]["ajuste_tick_saidas_venda"]
+    if not rules.reforco_posicao_na_abertura:
+        del summary["regras_execucao"]["reforco_posicao_na_abertura"]
     validation_graphs = ""
     validation_links = ""
     if validacao is not None:
@@ -1102,6 +1150,8 @@ def main():
                    help="OHLC de paridade: testa somente alvo/stop novos no candle da entrada a mercado preenchida na abertura")
     p.add_argument("--avaliacao-pos-preenchimento", action="store_true",
                    help="OHLC experimental: cria proteções na abertura com o contexto da barra anterior")
+    p.add_argument("--reforco-posicao-na-abertura", action="store_true",
+                   help="OHLC experimental: testa e protege reforço a mercado na abertura")
     p.add_argument("--rastrear-ordens", action="store_true",
                    help="Grava solicitacoes, elegibilidade, gatilhos, preenchimentos e posicao vista pelo NTSL")
     p.add_argument("--inputs",help="Arquivo JSON com valores de inputs a substituir")
