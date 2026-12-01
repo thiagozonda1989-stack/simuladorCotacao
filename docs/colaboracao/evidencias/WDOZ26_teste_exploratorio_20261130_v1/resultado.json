@@ -1,0 +1,5519 @@
+{
+  "sha_executado": "d67991fe40ef6d5dd66e9348ad084a755547b772",
+  "fonte_wdo": {
+    "sha256": "bdf3cfb19500a2cdf4ff060c2894153a2a3ba57fd6b823e4cbd42316bab3648d",
+    "bytes": 650816,
+    "codificacao": "cp1252",
+    "barras": 10000,
+    "colunas": [
+      "Data",
+      "Abertura",
+      "Máxima",
+      "Mínima",
+      "Fechamento",
+      "v_Trades",
+      "v_Quantidade_Contratos",
+      "v_Volume_Financeiro",
+      "v_Saldo_Agressao",
+      "v_VWAP_Diaria"
+    ],
+    "pregoes": 58,
+    "primeiro_timestamp": "2026-09-01T13:20:00",
+    "ultimo_timestamp": "2026-11-30T18:29:00",
+    "fisicamente_descendente": true,
+    "datas_invalidas": 0,
+    "timestamps_duplicados": 0,
+    "linhas_duplicadas": 0,
+    "ausentes_ou_invalidos_por_campo": {
+      "Abertura": 0,
+      "Máxima": 0,
+      "Mínima": 0,
+      "Fechamento": 0,
+      "v_Trades": 0,
+      "v_Quantidade_Contratos": 0,
+      "v_Volume_Financeiro": 0,
+      "v_Saldo_Agressao": 0,
+      "v_VWAP_Diaria": 0
+    }
+  },
+  "numeros_por_pregao": [
+    {
+      "pregao": "2026-09-01",
+      "barras": 4,
+      "inicio": "13:20",
+      "fim": "14:37",
+      "lacunas_internas": 74,
+      "ausentes_na_janela_09h00_18h29": 566,
+      "negocios": 4,
+      "contratos": 5,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 4
+    },
+    {
+      "pregao": "2026-09-02",
+      "barras": 26,
+      "inicio": "10:52",
+      "fim": "17:27",
+      "lacunas_internas": 370,
+      "ausentes_na_janela_09h00_18h29": 544,
+      "negocios": 45,
+      "contratos": 57,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 26
+    },
+    {
+      "pregao": "2026-09-03",
+      "barras": 20,
+      "inicio": "09:12",
+      "fim": "15:45",
+      "lacunas_internas": 374,
+      "ausentes_na_janela_09h00_18h29": 550,
+      "negocios": 26,
+      "contratos": 27,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 20
+    },
+    {
+      "pregao": "2026-09-04",
+      "barras": 7,
+      "inicio": "09:30",
+      "fim": "18:19",
+      "lacunas_internas": 523,
+      "ausentes_na_janela_09h00_18h29": 563,
+      "negocios": 8,
+      "contratos": 8,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 7
+    },
+    {
+      "pregao": "2026-09-08",
+      "barras": 9,
+      "inicio": "09:51",
+      "fim": "13:58",
+      "lacunas_internas": 239,
+      "ausentes_na_janela_09h00_18h29": 561,
+      "negocios": 11,
+      "contratos": 19,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 9
+    },
+    {
+      "pregao": "2026-09-10",
+      "barras": 5,
+      "inicio": "09:14",
+      "fim": "17:19",
+      "lacunas_internas": 481,
+      "ausentes_na_janela_09h00_18h29": 565,
+      "negocios": 5,
+      "contratos": 5,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 5
+    },
+    {
+      "pregao": "2026-09-11",
+      "barras": 14,
+      "inicio": "09:14",
+      "fim": "15:51",
+      "lacunas_internas": 384,
+      "ausentes_na_janela_09h00_18h29": 556,
+      "negocios": 17,
+      "contratos": 17,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 14
+    },
+    {
+      "pregao": "2026-09-14",
+      "barras": 7,
+      "inicio": "09:03",
+      "fim": "12:09",
+      "lacunas_internas": 180,
+      "ausentes_na_janela_09h00_18h29": 563,
+      "negocios": 9,
+      "contratos": 9,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 7
+    },
+    {
+      "pregao": "2026-09-15",
+      "barras": 1,
+      "inicio": "09:35",
+      "fim": "09:35",
+      "lacunas_internas": 0,
+      "ausentes_na_janela_09h00_18h29": 569,
+      "negocios": 1,
+      "contratos": 1,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 1
+    },
+    {
+      "pregao": "2026-09-17",
+      "barras": 2,
+      "inicio": "10:41",
+      "fim": "18:28",
+      "lacunas_internas": 466,
+      "ausentes_na_janela_09h00_18h29": 568,
+      "negocios": 3,
+      "contratos": 3,
+      "mediana_trades": 1.5,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 2
+    },
+    {
+      "pregao": "2026-09-18",
+      "barras": 1,
+      "inicio": "10:10",
+      "fim": "10:10",
+      "lacunas_internas": 0,
+      "ausentes_na_janela_09h00_18h29": 569,
+      "negocios": 1,
+      "contratos": 1,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 1
+    },
+    {
+      "pregao": "2026-09-21",
+      "barras": 1,
+      "inicio": "17:55",
+      "fim": "17:55",
+      "lacunas_internas": 0,
+      "ausentes_na_janela_09h00_18h29": 569,
+      "negocios": 1,
+      "contratos": 1,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 1
+    },
+    {
+      "pregao": "2026-09-22",
+      "barras": 9,
+      "inicio": "09:08",
+      "fim": "16:37",
+      "lacunas_internas": 441,
+      "ausentes_na_janela_09h00_18h29": 561,
+      "negocios": 9,
+      "contratos": 9,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 9
+    },
+    {
+      "pregao": "2026-09-23",
+      "barras": 22,
+      "inicio": "09:00",
+      "fim": "18:27",
+      "lacunas_internas": 546,
+      "ausentes_na_janela_09h00_18h29": 548,
+      "negocios": 24,
+      "contratos": 24,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 22
+    },
+    {
+      "pregao": "2026-09-25",
+      "barras": 6,
+      "inicio": "11:41",
+      "fim": "18:24",
+      "lacunas_internas": 398,
+      "ausentes_na_janela_09h00_18h29": 564,
+      "negocios": 6,
+      "contratos": 6,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 6
+    },
+    {
+      "pregao": "2026-09-28",
+      "barras": 10,
+      "inicio": "09:41",
+      "fim": "17:14",
+      "lacunas_internas": 444,
+      "ausentes_na_janela_09h00_18h29": 560,
+      "negocios": 17,
+      "contratos": 19,
+      "mediana_trades": 1.5,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 10
+    },
+    {
+      "pregao": "2026-09-29",
+      "barras": 2,
+      "inicio": "17:14",
+      "fim": "17:48",
+      "lacunas_internas": 33,
+      "ausentes_na_janela_09h00_18h29": 568,
+      "negocios": 2,
+      "contratos": 2,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 2
+    },
+    {
+      "pregao": "2026-09-30",
+      "barras": 4,
+      "inicio": "15:03",
+      "fim": "17:52",
+      "lacunas_internas": 166,
+      "ausentes_na_janela_09h00_18h29": 566,
+      "negocios": 4,
+      "contratos": 4,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 4
+    },
+    {
+      "pregao": "2026-10-01",
+      "barras": 12,
+      "inicio": "09:02",
+      "fim": "16:29",
+      "lacunas_internas": 436,
+      "ausentes_na_janela_09h00_18h29": 558,
+      "negocios": 18,
+      "contratos": 18,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 12
+    },
+    {
+      "pregao": "2026-10-02",
+      "barras": 6,
+      "inicio": "09:30",
+      "fim": "12:07",
+      "lacunas_internas": 152,
+      "ausentes_na_janela_09h00_18h29": 564,
+      "negocios": 10,
+      "contratos": 11,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 6
+    },
+    {
+      "pregao": "2026-10-05",
+      "barras": 61,
+      "inicio": "09:03",
+      "fim": "18:23",
+      "lacunas_internas": 500,
+      "ausentes_na_janela_09h00_18h29": 509,
+      "negocios": 251,
+      "contratos": 423,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 1,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 61
+    },
+    {
+      "pregao": "2026-10-06",
+      "barras": 60,
+      "inicio": "09:10",
+      "fim": "18:20",
+      "lacunas_internas": 491,
+      "ausentes_na_janela_09h00_18h29": 510,
+      "negocios": 97,
+      "contratos": 133,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 60
+    },
+    {
+      "pregao": "2026-10-07",
+      "barras": 39,
+      "inicio": "09:00",
+      "fim": "18:21",
+      "lacunas_internas": 523,
+      "ausentes_na_janela_09h00_18h29": 531,
+      "negocios": 76,
+      "contratos": 98,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 39
+    },
+    {
+      "pregao": "2026-10-08",
+      "barras": 28,
+      "inicio": "09:04",
+      "fim": "18:25",
+      "lacunas_internas": 534,
+      "ausentes_na_janela_09h00_18h29": 542,
+      "negocios": 99,
+      "contratos": 186,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 28
+    },
+    {
+      "pregao": "2026-10-09",
+      "barras": 27,
+      "inicio": "09:00",
+      "fim": "18:22",
+      "lacunas_internas": 536,
+      "ausentes_na_janela_09h00_18h29": 543,
+      "negocios": 102,
+      "contratos": 145,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 27
+    },
+    {
+      "pregao": "2026-10-13",
+      "barras": 26,
+      "inicio": "09:03",
+      "fim": "18:16",
+      "lacunas_internas": 528,
+      "ausentes_na_janela_09h00_18h29": 544,
+      "negocios": 62,
+      "contratos": 116,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 26
+    },
+    {
+      "pregao": "2026-10-14",
+      "barras": 23,
+      "inicio": "09:30",
+      "fim": "18:20",
+      "lacunas_internas": 508,
+      "ausentes_na_janela_09h00_18h29": 547,
+      "negocios": 76,
+      "contratos": 76,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 23
+    },
+    {
+      "pregao": "2026-10-15",
+      "barras": 19,
+      "inicio": "09:24",
+      "fim": "18:11",
+      "lacunas_internas": 509,
+      "ausentes_na_janela_09h00_18h29": 551,
+      "negocios": 51,
+      "contratos": 58,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 19
+    },
+    {
+      "pregao": "2026-10-16",
+      "barras": 23,
+      "inicio": "09:03",
+      "fim": "18:29",
+      "lacunas_internas": 544,
+      "ausentes_na_janela_09h00_18h29": 547,
+      "negocios": 54,
+      "contratos": 59,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 23
+    },
+    {
+      "pregao": "2026-10-19",
+      "barras": 24,
+      "inicio": "09:04",
+      "fim": "18:29",
+      "lacunas_internas": 542,
+      "ausentes_na_janela_09h00_18h29": 546,
+      "negocios": 57,
+      "contratos": 75,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 24
+    },
+    {
+      "pregao": "2026-10-20",
+      "barras": 30,
+      "inicio": "09:00",
+      "fim": "17:47",
+      "lacunas_internas": 498,
+      "ausentes_na_janela_09h00_18h29": 540,
+      "negocios": 37,
+      "contratos": 94,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 30
+    },
+    {
+      "pregao": "2026-10-21",
+      "barras": 15,
+      "inicio": "09:14",
+      "fim": "17:48",
+      "lacunas_internas": 500,
+      "ausentes_na_janela_09h00_18h29": 555,
+      "negocios": 24,
+      "contratos": 41,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 15
+    },
+    {
+      "pregao": "2026-10-22",
+      "barras": 41,
+      "inicio": "09:10",
+      "fim": "18:25",
+      "lacunas_internas": 515,
+      "ausentes_na_janela_09h00_18h29": 529,
+      "negocios": 122,
+      "contratos": 152,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 41
+    },
+    {
+      "pregao": "2026-10-23",
+      "barras": 57,
+      "inicio": "09:01",
+      "fim": "18:21",
+      "lacunas_internas": 504,
+      "ausentes_na_janela_09h00_18h29": 513,
+      "negocios": 99,
+      "contratos": 307,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 57
+    },
+    {
+      "pregao": "2026-10-26",
+      "barras": 141,
+      "inicio": "09:06",
+      "fim": "18:26",
+      "lacunas_internas": 420,
+      "ausentes_na_janela_09h00_18h29": 429,
+      "negocios": 347,
+      "contratos": 683,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 141
+    },
+    {
+      "pregao": "2026-10-27",
+      "barras": 120,
+      "inicio": "09:05",
+      "fim": "18:25",
+      "lacunas_internas": 441,
+      "ausentes_na_janela_09h00_18h29": 450,
+      "negocios": 727,
+      "contratos": 2856,
+      "mediana_trades": 2.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 120
+    },
+    {
+      "pregao": "2026-10-28",
+      "barras": 79,
+      "inicio": "09:01",
+      "fim": "17:08",
+      "lacunas_internas": 409,
+      "ausentes_na_janela_09h00_18h29": 491,
+      "negocios": 465,
+      "contratos": 2173,
+      "mediana_trades": 2.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 79
+    },
+    {
+      "pregao": "2026-10-29",
+      "barras": 117,
+      "inicio": "09:02",
+      "fim": "18:19",
+      "lacunas_internas": 441,
+      "ausentes_na_janela_09h00_18h29": 453,
+      "negocios": 578,
+      "contratos": 1630,
+      "mediana_trades": 1.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 117
+    },
+    {
+      "pregao": "2026-10-30",
+      "barras": 204,
+      "inicio": "09:00",
+      "fim": "18:25",
+      "lacunas_internas": 362,
+      "ausentes_na_janela_09h00_18h29": 366,
+      "negocios": 1143,
+      "contratos": 3732,
+      "mediana_trades": 2.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 204
+    },
+    {
+      "pregao": "2026-11-03",
+      "barras": 305,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 265,
+      "ausentes_na_janela_09h00_18h29": 265,
+      "negocios": 1110,
+      "contratos": 1824,
+      "mediana_trades": 2.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 305
+    },
+    {
+      "pregao": "2026-11-04",
+      "barras": 371,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 199,
+      "ausentes_na_janela_09h00_18h29": 199,
+      "negocios": 1865,
+      "contratos": 2680,
+      "mediana_trades": 3.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 371
+    },
+    {
+      "pregao": "2026-11-05",
+      "barras": 393,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 177,
+      "ausentes_na_janela_09h00_18h29": 177,
+      "negocios": 3197,
+      "contratos": 6890,
+      "mediana_trades": 3.0,
+      "barras_trades_ge_100": 7,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 393
+    },
+    {
+      "pregao": "2026-11-06",
+      "barras": 359,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 211,
+      "ausentes_na_janela_09h00_18h29": 211,
+      "negocios": 2406,
+      "contratos": 3982,
+      "mediana_trades": 3.0,
+      "barras_trades_ge_100": 3,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 359
+    },
+    {
+      "pregao": "2026-11-09",
+      "barras": 344,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 226,
+      "ausentes_na_janela_09h00_18h29": 226,
+      "negocios": 1468,
+      "contratos": 2480,
+      "mediana_trades": 3.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 344
+    },
+    {
+      "pregao": "2026-11-10",
+      "barras": 420,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 150,
+      "ausentes_na_janela_09h00_18h29": 150,
+      "negocios": 3057,
+      "contratos": 5531,
+      "mediana_trades": 4.0,
+      "barras_trades_ge_100": 1,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 420
+    },
+    {
+      "pregao": "2026-11-11",
+      "barras": 326,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 244,
+      "ausentes_na_janela_09h00_18h29": 244,
+      "negocios": 1739,
+      "contratos": 2904,
+      "mediana_trades": 3.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 326
+    },
+    {
+      "pregao": "2026-11-12",
+      "barras": 444,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 126,
+      "ausentes_na_janela_09h00_18h29": 126,
+      "negocios": 2824,
+      "contratos": 5779,
+      "mediana_trades": 4.0,
+      "barras_trades_ge_100": 0,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 444
+    },
+    {
+      "pregao": "2026-11-13",
+      "barras": 391,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 179,
+      "ausentes_na_janela_09h00_18h29": 179,
+      "negocios": 2332,
+      "contratos": 5661,
+      "mediana_trades": 3.0,
+      "barras_trades_ge_100": 1,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 391
+    },
+    {
+      "pregao": "2026-11-16",
+      "barras": 490,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 80,
+      "ausentes_na_janela_09h00_18h29": 80,
+      "negocios": 4115,
+      "contratos": 10784,
+      "mediana_trades": 5.0,
+      "barras_trades_ge_100": 2,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 490
+    },
+    {
+      "pregao": "2026-11-17",
+      "barras": 465,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 105,
+      "ausentes_na_janela_09h00_18h29": 105,
+      "negocios": 5514,
+      "contratos": 14310,
+      "mediana_trades": 6.0,
+      "barras_trades_ge_100": 6,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 465
+    },
+    {
+      "pregao": "2026-11-18",
+      "barras": 504,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 66,
+      "ausentes_na_janela_09h00_18h29": 66,
+      "negocios": 5031,
+      "contratos": 10898,
+      "mediana_trades": 6.0,
+      "barras_trades_ge_100": 2,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 504
+    },
+    {
+      "pregao": "2026-11-19",
+      "barras": 532,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 38,
+      "ausentes_na_janela_09h00_18h29": 38,
+      "negocios": 9238,
+      "contratos": 19010,
+      "mediana_trades": 10.0,
+      "barras_trades_ge_100": 10,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 532
+    },
+    {
+      "pregao": "2026-11-23",
+      "barras": 556,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 14,
+      "ausentes_na_janela_09h00_18h29": 14,
+      "negocios": 9709,
+      "contratos": 16833,
+      "mediana_trades": 11.0,
+      "barras_trades_ge_100": 7,
+      "barras_trades_ge_400": 0,
+      "vwap_acumulada_compativel": 556
+    },
+    {
+      "pregao": "2026-11-24",
+      "barras": 545,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 25,
+      "ausentes_na_janela_09h00_18h29": 25,
+      "negocios": 15282,
+      "contratos": 34508,
+      "mediana_trades": 12.0,
+      "barras_trades_ge_100": 25,
+      "barras_trades_ge_400": 2,
+      "vwap_acumulada_compativel": 545
+    },
+    {
+      "pregao": "2026-11-25",
+      "barras": 559,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 11,
+      "ausentes_na_janela_09h00_18h29": 11,
+      "negocios": 16104,
+      "contratos": 39113,
+      "mediana_trades": 16.0,
+      "barras_trades_ge_100": 24,
+      "barras_trades_ge_400": 1,
+      "vwap_acumulada_compativel": 559
+    },
+    {
+      "pregao": "2026-11-26",
+      "barras": 564,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 6,
+      "ausentes_na_janela_09h00_18h29": 6,
+      "negocios": 28184,
+      "contratos": 123022,
+      "mediana_trades": 29.5,
+      "barras_trades_ge_100": 56,
+      "barras_trades_ge_400": 8,
+      "vwap_acumulada_compativel": 564
+    },
+    {
+      "pregao": "2026-11-27",
+      "barras": 560,
+      "inicio": "09:04",
+      "fim": "18:29",
+      "lacunas_internas": 6,
+      "ausentes_na_janela_09h00_18h29": 10,
+      "negocios": 55513,
+      "contratos": 312367,
+      "mediana_trades": 77.0,
+      "barras_trades_ge_100": 196,
+      "barras_trades_ge_400": 6,
+      "vwap_acumulada_compativel": 560
+    },
+    {
+      "pregao": "2026-11-30",
+      "barras": 570,
+      "inicio": "09:00",
+      "fim": "18:29",
+      "lacunas_internas": 0,
+      "ausentes_na_janela_09h00_18h29": 0,
+      "negocios": 977270,
+      "contratos": 3583501,
+      "mediana_trades": 1376.0,
+      "barras_trades_ge_100": 568,
+      "barras_trades_ge_400": 525,
+      "vwap_acumulada_compativel": 570
+    }
+  ],
+  "aquecimento": {
+    "inicio": "2026-11-27T17:04:00",
+    "fim": "2026-11-27T18:29:00",
+    "barras_esperadas": 86,
+    "barras_observadas": 86,
+    "minutos_faltantes": 0,
+    "timestamps_duplicados": 0,
+    "continua": true
+  },
+  "entradas_privadas_sha256": {
+    "principal": "9e7bc5c06ede10fbcbdb89b0203faa4b1ab52f84b7dcd038e61923bc8d531525",
+    "sem_historico_anterior": "19e06ad363e27673a779f91a89e39d04fbe17057220232953271f607df8dc34c",
+    "diagnostico_lacunas": "90a756f4a47a98adf4f3d785a91953341a2e543872b08cb49752169fce226769"
+  },
+  "configuracoes": {
+    "v58_original": {
+      "fonte": "estrategias/execucao/Modelo_Unificado_v5_8.ntsl",
+      "sha256": "16ee74d277add73798e26cd9d2653d26b7b375eac37c9d23455dd64b3662b20a",
+      "variantes": {
+        "mesmos_pontos": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 350.0,
+          "p_alvo_pontos": 400.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 50.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "mesmos_ticks": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 35.0,
+          "p_alvo_pontos": 40.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 5.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "mesmo_valor": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 7.0,
+          "p_alvo_pontos": 8.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a0.5_s0.5": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 3.5,
+          "p_alvo_pontos": 4.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a0.5_s1": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 7.0,
+          "p_alvo_pontos": 4.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a0.5_s2": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 14.0,
+          "p_alvo_pontos": 4.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a1_s0.5": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 3.5,
+          "p_alvo_pontos": 8.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a1_s2": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 14.0,
+          "p_alvo_pontos": 8.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a2_s0.5": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 3.5,
+          "p_alvo_pontos": 16.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a2_s1": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 7.0,
+          "p_alvo_pontos": 16.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        },
+        "grade_a2_s2": {
+          "p_exec_tick": 0,
+          "p_periodo_atr": 14.0,
+          "p_periodo_regime_atr": 50.0,
+          "p_desvio_vwap": 2.1,
+          "p_modo_banda": 0.0,
+          "p_periodo_desvio": 20.0,
+          "p_zscore_vol": 1.5,
+          "p_stop_pontos": 14.0,
+          "p_alvo_pontos": 16.0,
+          "p_minimotrades": 100.0,
+          "p_lote": 2,
+          "p_offset_limite_stop": 1.0,
+          "p_barras_espera": 3.0,
+          "p_max_entradas_dia": 10.0,
+          "p_hora_inicio": 915.0,
+          "p_hora_fim_entradas": 1645.0,
+          "p_hora_zeragem": 1700.0,
+          "p_noticia1_ini": 1025.0,
+          "p_noticia1_fim": 1035.0,
+          "p_noticia2_ini": 1425.0,
+          "p_noticia2_fim": 1435.0,
+          "p_zerar_na_noticia": 1.0
+        }
+      }
+    },
+    "scalper_v11_otimizada": {
+      "fonte": "estrategias/execucao/modelo_scalper_v1_1.ntsl",
+      "sha256": "64d74abc6dda857582351fd8c797d1801a457fc4cc40b95c6c1d754a1899cf0c",
+      "variantes": {
+        "mesmos_pontos": {
+          "p_alvopontos": 100.0,
+          "p_stoppontos": 150.0,
+          "p_offsetstop": 10.0,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "mesmos_ticks": {
+          "p_alvopontos": 10.0,
+          "p_stoppontos": 15.0,
+          "p_offsetstop": 1.0,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "mesmo_valor": {
+          "p_alvopontos": 2.0,
+          "p_stoppontos": 3.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a0.5_s0.5": {
+          "p_alvopontos": 1.0,
+          "p_stoppontos": 1.5,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a0.5_s1": {
+          "p_alvopontos": 1.0,
+          "p_stoppontos": 3.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a0.5_s2": {
+          "p_alvopontos": 1.0,
+          "p_stoppontos": 6.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a1_s0.5": {
+          "p_alvopontos": 2.0,
+          "p_stoppontos": 1.5,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a1_s2": {
+          "p_alvopontos": 2.0,
+          "p_stoppontos": 6.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a2_s0.5": {
+          "p_alvopontos": 4.0,
+          "p_stoppontos": 1.5,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a2_s1": {
+          "p_alvopontos": 4.0,
+          "p_stoppontos": 3.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        },
+        "grade_a2_s2": {
+          "p_alvopontos": 4.0,
+          "p_stoppontos": 6.0,
+          "p_offsetstop": 0.5,
+          "p_lote": 2,
+          "p_periodofluxo": 1.0,
+          "p_periodomediafluxo": 12,
+          "p_thresholdfluxo": 2.3,
+          "p_mintradesbarra": 400,
+          "p_maxbarrasposicao": 6,
+          "p_maxstopsconsecutivos": 3.0,
+          "p_cooldownminutos": 10,
+          "p_limiteperdadia": 300.0,
+          "p_horarioinicio": 905.0,
+          "p_horariofimentradas": 1655.0,
+          "p_horariozeragem": 1700.0
+        }
+      }
+    }
+  },
+  "regras_congeladas": {
+    "custo_por_contrato_lado": 0.5,
+    "slippage_ticks": 1,
+    "limite_exige_ultrapassar": false,
+    "ordem_so_proxima_barra": true,
+    "historico_continuo": true,
+    "latencia_barras": 0,
+    "motor_ticks": false,
+    "latencia_ticks_ms": 0,
+    "lacuna_ticks_ms": 5000,
+    "volume_financeiro_ntsl": true,
+    "agressao_por_barra": false,
+    "agressao_referencia_injetada": true,
+    "vwap_continuo_lacunas": true,
+    "protecao_no_candle_entrada": false,
+    "rastrear_ordens": false,
+    "avaliacao_pos_preenchimento": false,
+    "historico_continuo_lacunas": false,
+    "entrada_mercado_atraves_lacuna": false,
+    "protecoes_ate_cancelar": false,
+    "ajuste_tick_saidas_venda": false
+  },
+  "estabilidade": [
+    {
+      "pregao": "2026-11-25",
+      "retornos_pareados": 541,
+      "wdo_mediana_abs_bps": 2.5468,
+      "wdo_realizada_bps": 106.87362,
+      "wdo_mediana_abs_ticks": 3.0,
+      "wdo_mediana_abs_reais_por_contrato": 15.0,
+      "win_mediana_abs_bps": 2.98009,
+      "win_realizada_bps": 116.94023,
+      "win_mediana_abs_ticks": 10.0,
+      "win_mediana_abs_reais_por_contrato": 10.0
+    },
+    {
+      "pregao": "2026-11-26",
+      "retornos_pareados": 550,
+      "wdo_mediana_abs_bps": 2.58298,
+      "wdo_realizada_bps": 113.13146,
+      "wdo_mediana_abs_ticks": 3.0,
+      "wdo_mediana_abs_reais_por_contrato": 15.0,
+      "win_mediana_abs_bps": 2.87018,
+      "win_realizada_bps": 172.20721,
+      "win_mediana_abs_ticks": 10.0,
+      "win_mediana_abs_reais_por_contrato": 10.0
+    },
+    {
+      "pregao": "2026-11-27",
+      "retornos_pareados": 553,
+      "wdo_mediana_abs_bps": 2.69651,
+      "wdo_realizada_bps": 137.40713,
+      "wdo_mediana_abs_ticks": 3.0,
+      "wdo_mediana_abs_reais_por_contrato": 15.0,
+      "win_mediana_abs_bps": 3.6675,
+      "win_realizada_bps": 177.35812,
+      "win_mediana_abs_ticks": 13.0,
+      "win_mediana_abs_reais_por_contrato": 13.0
+    }
+  ],
+  "execucoes": 114,
+  "resultados": [
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_pontos",
+      "custo": "sem_fricao",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -530.0,
+      "media_operacao": -176.66667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 530.0,
+      "duracao_mediana_s": 8100.0,
+      "duracao_p90_s": 11172.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -530.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -530.0,
+          "media_operacao": -176.66667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 530.0,
+          "duracao_mediana_s": 8100.0,
+          "duracao_p90_s": 11172.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_pontos",
+      "custo": "comparavel_win",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -596.0,
+      "media_operacao": -198.66667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 596.0,
+      "duracao_mediana_s": 8100.0,
+      "duracao_p90_s": 11172.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -596.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -596.0,
+          "media_operacao": -198.66667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 596.0,
+          "duracao_mediana_s": 8100.0,
+          "duracao_p90_s": 11172.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_pontos",
+      "custo": "principal",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -603.2,
+      "media_operacao": -201.06667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 603.2,
+      "duracao_mediana_s": 8100.0,
+      "duracao_p90_s": 11172.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -603.2,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -603.2,
+          "media_operacao": -201.06667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 603.2,
+          "duracao_mediana_s": 8100.0,
+          "duracao_p90_s": 11172.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_pontos",
+      "custo": "estresse",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -674.0,
+      "media_operacao": -224.66667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 674.0,
+      "duracao_mediana_s": 8100.0,
+      "duracao_p90_s": 11172.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -674.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -674.0,
+          "media_operacao": -224.66667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 674.0,
+          "duracao_mediana_s": 8100.0,
+          "duracao_p90_s": 11172.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_ticks",
+      "custo": "sem_fricao",
+      "operacoes": 5,
+      "acertos": 2,
+      "liquido": 1210.0,
+      "media_operacao": 242.0,
+      "fator_lucro_liquido": 4.10256,
+      "drawdown_max": 340.0,
+      "duracao_mediana_s": 2220.0,
+      "duracao_p90_s": 6012.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 5.0,
+      "liquido_por_pregao": 1210.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 5,
+          "acertos": 2,
+          "liquido": 1210.0,
+          "media_operacao": 242.0,
+          "fator_lucro_liquido": 4.10256,
+          "drawdown_max": 340.0,
+          "duracao_mediana_s": 2220.0,
+          "duracao_p90_s": 6012.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_ticks",
+      "custo": "comparavel_win",
+      "operacoes": 5,
+      "acertos": 2,
+      "liquido": 1140.0,
+      "media_operacao": 228.0,
+      "fator_lucro_liquido": 3.5,
+      "drawdown_max": 384.0,
+      "duracao_mediana_s": 2220.0,
+      "duracao_p90_s": 6012.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 5.0,
+      "liquido_por_pregao": 1140.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 5,
+          "acertos": 2,
+          "liquido": 1140.0,
+          "media_operacao": 228.0,
+          "fator_lucro_liquido": 3.5,
+          "drawdown_max": 384.0,
+          "duracao_mediana_s": 2220.0,
+          "duracao_p90_s": 6012.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_ticks",
+      "custo": "principal",
+      "operacoes": 5,
+      "acertos": 2,
+      "liquido": 1128.0,
+      "media_operacao": 225.6,
+      "fator_lucro_liquido": 3.43523,
+      "drawdown_max": 388.8,
+      "duracao_mediana_s": 2220.0,
+      "duracao_p90_s": 6012.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 5.0,
+      "liquido_por_pregao": 1128.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 5,
+          "acertos": 2,
+          "liquido": 1128.0,
+          "media_operacao": 225.6,
+          "fator_lucro_liquido": 3.43523,
+          "drawdown_max": 388.8,
+          "duracao_mediana_s": 2220.0,
+          "duracao_p90_s": 6012.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmos_ticks",
+      "custo": "estresse",
+      "operacoes": 5,
+      "acertos": 2,
+      "liquido": 1050.0,
+      "media_operacao": 210.0,
+      "fator_lucro_liquido": 2.96629,
+      "drawdown_max": 436.0,
+      "duracao_mediana_s": 2220.0,
+      "duracao_p90_s": 6012.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 5.0,
+      "liquido_por_pregao": 1050.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 5,
+          "acertos": 2,
+          "liquido": 1050.0,
+          "media_operacao": 210.0,
+          "fator_lucro_liquido": 2.96629,
+          "drawdown_max": 436.0,
+          "duracao_mediana_s": 2220.0,
+          "duracao_p90_s": 6012.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmo_valor",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 240.0,
+      "media_operacao": 24.0,
+      "fator_lucro_liquido": 1.42857,
+      "drawdown_max": 280.0,
+      "duracao_mediana_s": 210.0,
+      "duracao_p90_s": 846.0,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 240.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "noticia": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 240.0,
+          "media_operacao": 24.0,
+          "fator_lucro_liquido": 1.42857,
+          "drawdown_max": 280.0,
+          "duracao_mediana_s": 210.0,
+          "duracao_p90_s": 846.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmo_valor",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 160.0,
+      "media_operacao": 16.0,
+      "fator_lucro_liquido": 1.25397,
+      "drawdown_max": 326.0,
+      "duracao_mediana_s": 210.0,
+      "duracao_p90_s": 792.0,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 160.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "noticia": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 160.0,
+          "media_operacao": 16.0,
+          "fator_lucro_liquido": 1.25397,
+          "drawdown_max": 326.0,
+          "duracao_mediana_s": 210.0,
+          "duracao_p90_s": 792.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmo_valor",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 136.0,
+      "media_operacao": 13.6,
+      "fator_lucro_liquido": 1.21184,
+      "drawdown_max": 333.2,
+      "duracao_mediana_s": 210.0,
+      "duracao_p90_s": 792.0,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 136.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "noticia": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 136.0,
+          "media_operacao": 13.6,
+          "fator_lucro_liquido": 1.21184,
+          "drawdown_max": 333.2,
+          "duracao_mediana_s": 210.0,
+          "duracao_p90_s": 792.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "mesmo_valor",
+      "custo": "estresse",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": -80.0,
+      "media_operacao": -8.0,
+      "fator_lucro_liquido": 0.90476,
+      "drawdown_max": 504.0,
+      "duracao_mediana_s": 210.0,
+      "duracao_p90_s": 726.0,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": -80.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": -80.0,
+          "media_operacao": -8.0,
+          "fator_lucro_liquido": 0.90476,
+          "drawdown_max": 504.0,
+          "duracao_mediana_s": 210.0,
+          "duracao_p90_s": 726.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 40.0,
+      "media_operacao": 4.0,
+      "fator_lucro_liquido": 1.10256,
+      "drawdown_max": 160.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 125.99999999999997,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 40.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 40.0,
+          "media_operacao": 4.0,
+          "fator_lucro_liquido": 1.10256,
+          "drawdown_max": 160.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 125.99999999999997
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 40.0,
+      "media_operacao": 4.0,
+      "fator_lucro_liquido": 1.10811,
+      "drawdown_max": 184.0,
+      "duracao_mediana_s": 90.0,
+      "duracao_p90_s": 180.0,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 40.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 40.0,
+          "media_operacao": 4.0,
+          "fator_lucro_liquido": 1.10811,
+          "drawdown_max": 184.0,
+          "duracao_mediana_s": 90.0,
+          "duracao_p90_s": 180.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 16.0,
+      "media_operacao": 1.6,
+      "fator_lucro_liquido": 1.04188,
+      "drawdown_max": 188.8,
+      "duracao_mediana_s": 90.0,
+      "duracao_p90_s": 180.0,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 16.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 16.0,
+          "media_operacao": 1.6,
+          "fator_lucro_liquido": 1.04188,
+          "drawdown_max": 188.8,
+          "duracao_mediana_s": 90.0,
+          "duracao_p90_s": 180.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "estresse",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": -60.0,
+      "media_operacao": -6.0,
+      "fator_lucro_liquido": 0.86047,
+      "drawdown_max": 196.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 185.99999999999997,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": -60.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": -60.0,
+          "media_operacao": -6.0,
+          "fator_lucro_liquido": 0.86047,
+          "drawdown_max": 196.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 185.99999999999997
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s1",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 7,
+      "liquido": 310.0,
+      "media_operacao": 31.0,
+      "fator_lucro_liquido": 2.10714,
+      "drawdown_max": 280.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 305.9999999999998,
+      "taxa_acerto": 0.7,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 310.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 7,
+        "noticia": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 7,
+          "liquido": 310.0,
+          "media_operacao": 31.0,
+          "fator_lucro_liquido": 2.10714,
+          "drawdown_max": 280.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 305.9999999999998
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s1",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 6,
+      "liquido": 10.0,
+      "media_operacao": 1.0,
+      "fator_lucro_liquido": 1.02092,
+      "drawdown_max": 304.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 575.9999999999999,
+      "taxa_acerto": 0.6,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 10.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 6,
+        "noticia": 1,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 6,
+          "liquido": 10.0,
+          "media_operacao": 1.0,
+          "fator_lucro_liquido": 1.02092,
+          "drawdown_max": 304.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 575.9999999999999
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s1",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 6,
+      "liquido": -14.0,
+      "media_operacao": -1.4,
+      "fator_lucro_liquido": 0.97129,
+      "drawdown_max": 308.8,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 575.9999999999999,
+      "taxa_acerto": 0.6,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": -14.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 6,
+        "noticia": 1,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 6,
+          "liquido": -14.0,
+          "media_operacao": -1.4,
+          "fator_lucro_liquido": 0.97129,
+          "drawdown_max": 308.8,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 575.9999999999999
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s1",
+      "custo": "estresse",
+      "operacoes": 10,
+      "acertos": 6,
+      "liquido": -230.0,
+      "media_operacao": -23.0,
+      "fator_lucro_liquido": 0.65774,
+      "drawdown_max": 336.0,
+      "duracao_mediana_s": 150.0,
+      "duracao_p90_s": 546.0,
+      "taxa_acerto": 0.6,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": -230.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 6,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 6,
+          "liquido": -230.0,
+          "media_operacao": -23.0,
+          "fator_lucro_liquido": 0.65774,
+          "drawdown_max": 336.0,
+          "duracao_mediana_s": 150.0,
+          "duracao_p90_s": 546.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s2",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 9,
+      "liquido": 760.0,
+      "media_operacao": 76.0,
+      "fator_lucro_liquido": null,
+      "drawdown_max": 0.0,
+      "duracao_mediana_s": 180.0,
+      "duracao_p90_s": 521.9999999999999,
+      "taxa_acerto": 0.9,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 760.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 9,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 9,
+          "liquido": 760.0,
+          "media_operacao": 76.0,
+          "fator_lucro_liquido": null,
+          "drawdown_max": 0.0,
+          "duracao_mediana_s": 180.0,
+          "duracao_p90_s": 521.9999999999999
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s2",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 9,
+      "liquido": 700.0,
+      "media_operacao": 70.0,
+      "fator_lucro_liquido": 32.81818,
+      "drawdown_max": 22.0,
+      "duracao_mediana_s": 240.0,
+      "duracao_p90_s": 792.0,
+      "taxa_acerto": 0.9,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 700.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 9,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 9,
+          "liquido": 700.0,
+          "media_operacao": 70.0,
+          "fator_lucro_liquido": 32.81818,
+          "drawdown_max": 22.0,
+          "duracao_mediana_s": 240.0,
+          "duracao_p90_s": 792.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s2",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 9,
+      "liquido": 676.0,
+      "media_operacao": 67.6,
+      "fator_lucro_liquido": 28.70492,
+      "drawdown_max": 24.4,
+      "duracao_mediana_s": 240.0,
+      "duracao_p90_s": 792.0,
+      "taxa_acerto": 0.9,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 676.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 9,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 9,
+          "liquido": 676.0,
+          "media_operacao": 67.6,
+          "fator_lucro_liquido": 28.70492,
+          "drawdown_max": 24.4,
+          "duracao_mediana_s": 240.0,
+          "duracao_p90_s": 792.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s2",
+      "custo": "estresse",
+      "operacoes": 10,
+      "acertos": 9,
+      "liquido": 610.0,
+      "media_operacao": 61.0,
+      "fator_lucro_liquido": 13.70833,
+      "drawdown_max": 48.0,
+      "duracao_mediana_s": 270.0,
+      "duracao_p90_s": 792.0,
+      "taxa_acerto": 0.9,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 610.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 9,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 9,
+          "liquido": 610.0,
+          "media_operacao": 61.0,
+          "fator_lucro_liquido": 13.70833,
+          "drawdown_max": 48.0,
+          "duracao_mediana_s": 270.0,
+          "duracao_p90_s": 792.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s0.5",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 410.0,
+      "media_operacao": 41.0,
+      "fator_lucro_liquido": 2.05128,
+      "drawdown_max": 160.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 323.9999999999999,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 410.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 410.0,
+          "media_operacao": 41.0,
+          "fator_lucro_liquido": 2.05128,
+          "drawdown_max": 160.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 323.9999999999999
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s0.5",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 4,
+      "liquido": 180.0,
+      "media_operacao": 18.0,
+      "fator_lucro_liquido": 1.39823,
+      "drawdown_max": 184.0,
+      "duracao_mediana_s": 150.0,
+      "duracao_p90_s": 546.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 180.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 6
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 4,
+          "liquido": 180.0,
+          "media_operacao": 18.0,
+          "fator_lucro_liquido": 1.39823,
+          "drawdown_max": 184.0,
+          "duracao_mediana_s": 150.0,
+          "duracao_p90_s": 546.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s0.5",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 4,
+      "liquido": 156.0,
+      "media_operacao": 15.6,
+      "fator_lucro_liquido": 1.33448,
+      "drawdown_max": 188.8,
+      "duracao_mediana_s": 150.0,
+      "duracao_p90_s": 546.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 156.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 6
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 4,
+          "liquido": 156.0,
+          "media_operacao": 15.6,
+          "fator_lucro_liquido": 1.33448,
+          "drawdown_max": 188.8,
+          "duracao_mediana_s": 150.0,
+          "duracao_p90_s": 546.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s0.5",
+      "custo": "estresse",
+      "operacoes": 10,
+      "acertos": 4,
+      "liquido": 80.0,
+      "media_operacao": 8.0,
+      "fator_lucro_liquido": 1.15152,
+      "drawdown_max": 196.0,
+      "duracao_mediana_s": 150.0,
+      "duracao_p90_s": 546.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 80.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 6
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 4,
+          "liquido": 80.0,
+          "media_operacao": 8.0,
+          "fator_lucro_liquido": 1.15152,
+          "drawdown_max": 196.0,
+          "duracao_mediana_s": 150.0,
+          "duracao_p90_s": 546.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s2",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 9,
+      "liquido": 1300.0,
+      "media_operacao": 130.0,
+      "fator_lucro_liquido": 66.0,
+      "drawdown_max": 20.0,
+      "duracao_mediana_s": 780.0,
+      "duracao_p90_s": 2718.0,
+      "taxa_acerto": 0.9,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 1300.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 8,
+        "horario": 1,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 9,
+          "liquido": 1300.0,
+          "media_operacao": 130.0,
+          "fator_lucro_liquido": 66.0,
+          "drawdown_max": 20.0,
+          "duracao_mediana_s": 780.0,
+          "duracao_p90_s": 2718.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s2",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 8,
+      "liquido": 1010.0,
+      "media_operacao": 101.0,
+      "fator_lucro_liquido": 9.85965,
+      "drawdown_max": 72.0,
+      "duracao_mediana_s": 840.0,
+      "duracao_p90_s": 2718.0,
+      "taxa_acerto": 0.8,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 1010.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 7,
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 8,
+          "liquido": 1010.0,
+          "media_operacao": 101.0,
+          "fator_lucro_liquido": 9.85965,
+          "drawdown_max": 72.0,
+          "duracao_mediana_s": 840.0,
+          "duracao_p90_s": 2718.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s2",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 8,
+      "liquido": 986.0,
+      "media_operacao": 98.6,
+      "fator_lucro_liquido": 9.29966,
+      "drawdown_max": 74.4,
+      "duracao_mediana_s": 840.0,
+      "duracao_p90_s": 2718.0,
+      "taxa_acerto": 0.8,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 986.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 7,
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 8,
+          "liquido": 986.0,
+          "media_operacao": 98.6,
+          "fator_lucro_liquido": 9.29966,
+          "drawdown_max": 74.4,
+          "duracao_mediana_s": 840.0,
+          "duracao_p90_s": 2718.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s2",
+      "custo": "estresse",
+      "operacoes": 9,
+      "acertos": 7,
+      "liquido": 828.0,
+      "media_operacao": 92.0,
+      "fator_lucro_liquido": 5.98795,
+      "drawdown_max": 98.0,
+      "duracao_mediana_s": 720.0,
+      "duracao_p90_s": 3588.000000000001,
+      "taxa_acerto": 0.7777777777777778,
+      "operacoes_por_pregao": 9.0,
+      "liquido_por_pregao": 828.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 6,
+        "horario": 1,
+        "noticia": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 9,
+          "acertos": 7,
+          "liquido": 828.0,
+          "media_operacao": 92.0,
+          "fator_lucro_liquido": 5.98795,
+          "drawdown_max": 98.0,
+          "duracao_mediana_s": 720.0,
+          "duracao_p90_s": 3588.000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s0.5",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 3,
+      "liquido": 430.0,
+      "media_operacao": 43.0,
+      "fator_lucro_liquido": 1.81132,
+      "drawdown_max": 280.0,
+      "duracao_mediana_s": 360.0,
+      "duracao_p90_s": 546.0,
+      "taxa_acerto": 0.3,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 430.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "stop_limit": 7
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 3,
+          "liquido": 430.0,
+          "media_operacao": 43.0,
+          "fator_lucro_liquido": 1.81132,
+          "drawdown_max": 280.0,
+          "duracao_mediana_s": 360.0,
+          "duracao_p90_s": 546.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s0.5",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 2,
+      "liquido": 20.0,
+      "media_operacao": 2.0,
+      "fator_lucro_liquido": 1.03247,
+      "drawdown_max": 410.0,
+      "duracao_mediana_s": 360.0,
+      "duracao_p90_s": 606.0,
+      "taxa_acerto": 0.2,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 20.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "stop_limit": 8
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 2,
+          "liquido": 20.0,
+          "media_operacao": 2.0,
+          "fator_lucro_liquido": 1.03247,
+          "drawdown_max": 410.0,
+          "duracao_mediana_s": 360.0,
+          "duracao_p90_s": 606.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s0.5",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 2,
+      "liquido": -4.0,
+      "media_operacao": -0.4,
+      "fator_lucro_liquido": 0.9937,
+      "drawdown_max": 422.0,
+      "duracao_mediana_s": 360.0,
+      "duracao_p90_s": 606.0,
+      "taxa_acerto": 0.2,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": -4.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "stop_limit": 8
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 2,
+          "liquido": -4.0,
+          "media_operacao": -0.4,
+          "fator_lucro_liquido": 0.9937,
+          "drawdown_max": 422.0,
+          "duracao_mediana_s": 360.0,
+          "duracao_p90_s": 606.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s0.5",
+      "custo": "estresse",
+      "operacoes": 10,
+      "acertos": 2,
+      "liquido": -100.0,
+      "media_operacao": -10.0,
+      "fator_lucro_liquido": 0.86188,
+      "drawdown_max": 392.0,
+      "duracao_mediana_s": 360.0,
+      "duracao_p90_s": 546.0,
+      "taxa_acerto": 0.2,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": -100.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "stop_limit": 8
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 2,
+          "liquido": -100.0,
+          "media_operacao": -10.0,
+          "fator_lucro_liquido": 0.86188,
+          "drawdown_max": 392.0,
+          "duracao_mediana_s": 360.0,
+          "duracao_p90_s": 546.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s1",
+      "custo": "sem_fricao",
+      "operacoes": 10,
+      "acertos": 4,
+      "liquido": 390.0,
+      "media_operacao": 39.0,
+      "fator_lucro_liquido": 1.55714,
+      "drawdown_max": 420.0,
+      "duracao_mediana_s": 690.0,
+      "duracao_p90_s": 1559.9999999999982,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 390.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "horario": 1,
+        "noticia": 1,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 4,
+          "liquido": 390.0,
+          "media_operacao": 39.0,
+          "fator_lucro_liquido": 1.55714,
+          "drawdown_max": 420.0,
+          "duracao_mediana_s": 690.0,
+          "duracao_p90_s": 1559.9999999999982
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s1",
+      "custo": "comparavel_win",
+      "operacoes": 10,
+      "acertos": 4,
+      "liquido": 280.0,
+      "media_operacao": 28.0,
+      "fator_lucro_liquido": 1.35806,
+      "drawdown_max": 478.0,
+      "duracao_mediana_s": 660.0,
+      "duracao_p90_s": 1559.9999999999982,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 280.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "horario": 1,
+        "noticia": 1,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 4,
+          "liquido": 280.0,
+          "media_operacao": 28.0,
+          "fator_lucro_liquido": 1.35806,
+          "drawdown_max": 478.0,
+          "duracao_mediana_s": 660.0,
+          "duracao_p90_s": 1559.9999999999982
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s1",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 4,
+      "liquido": 256.0,
+      "media_operacao": 25.6,
+      "fator_lucro_liquido": 1.32145,
+      "drawdown_max": 487.6,
+      "duracao_mediana_s": 660.0,
+      "duracao_p90_s": 1559.9999999999982,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 256.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "horario": 1,
+        "noticia": 1,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 4,
+          "liquido": 256.0,
+          "media_operacao": 25.6,
+          "fator_lucro_liquido": 1.32145,
+          "drawdown_max": 487.6,
+          "duracao_mediana_s": 660.0,
+          "duracao_p90_s": 1559.9999999999982
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s1",
+      "custo": "estresse",
+      "operacoes": 10,
+      "acertos": 3,
+      "liquido": -240.0,
+      "media_operacao": -24.0,
+      "fator_lucro_liquido": 0.79592,
+      "drawdown_max": 840.0,
+      "duracao_mediana_s": 480.0,
+      "duracao_p90_s": 803.9999999999999,
+      "taxa_acerto": 0.3,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": -240.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "stop_limit": 7
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 3,
+          "liquido": -240.0,
+          "media_operacao": -24.0,
+          "fator_lucro_liquido": 0.79592,
+          "drawdown_max": 840.0,
+          "duracao_mediana_s": 480.0,
+          "duracao_p90_s": 803.9999999999999
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s2",
+      "custo": "sem_fricao",
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 970.0,
+      "media_operacao": 121.25,
+      "fator_lucro_liquido": 3.77143,
+      "drawdown_max": 300.0,
+      "duracao_mediana_s": 1830.0,
+      "duracao_p90_s": 3168.0,
+      "taxa_acerto": 0.625,
+      "operacoes_por_pregao": 8.0,
+      "liquido_por_pregao": 970.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "horario": 1,
+        "noticia": 2,
+        "stop_limit": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 8,
+          "acertos": 5,
+          "liquido": 970.0,
+          "media_operacao": 121.25,
+          "fator_lucro_liquido": 3.77143,
+          "drawdown_max": 300.0,
+          "duracao_mediana_s": 1830.0,
+          "duracao_p90_s": 3168.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s2",
+      "custo": "comparavel_win",
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 984.0,
+      "media_operacao": 123.0,
+      "fator_lucro_liquido": 3.42365,
+      "drawdown_max": 334.0,
+      "duracao_mediana_s": 1680.0,
+      "duracao_p90_s": 3653.9999999999995,
+      "taxa_acerto": 0.625,
+      "operacoes_por_pregao": 8.0,
+      "liquido_por_pregao": 984.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "horario": 1,
+        "noticia": 2,
+        "stop_limit": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 8,
+          "acertos": 5,
+          "liquido": 984.0,
+          "media_operacao": 123.0,
+          "fator_lucro_liquido": 3.42365,
+          "drawdown_max": 334.0,
+          "duracao_mediana_s": 1680.0,
+          "duracao_p90_s": 3653.9999999999995
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s2",
+      "custo": "principal",
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 964.8,
+      "media_operacao": 120.6,
+      "fator_lucro_liquido": 3.33495,
+      "drawdown_max": 338.8,
+      "duracao_mediana_s": 1680.0,
+      "duracao_p90_s": 3653.9999999999995,
+      "taxa_acerto": 0.625,
+      "operacoes_por_pregao": 8.0,
+      "liquido_por_pregao": 964.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "horario": 1,
+        "noticia": 2,
+        "stop_limit": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 8,
+          "acertos": 5,
+          "liquido": 964.8,
+          "media_operacao": 120.6,
+          "fator_lucro_liquido": 3.33495,
+          "drawdown_max": 338.8,
+          "duracao_mediana_s": 1680.0,
+          "duracao_p90_s": 3653.9999999999995
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s2",
+      "custo": "estresse",
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 866.0,
+      "media_operacao": 108.25,
+      "fator_lucro_liquido": 2.827,
+      "drawdown_max": 376.0,
+      "duracao_mediana_s": 1680.0,
+      "duracao_p90_s": 3653.9999999999995,
+      "taxa_acerto": 0.625,
+      "operacoes_por_pregao": 8.0,
+      "liquido_por_pregao": 866.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "horario": 1,
+        "noticia": 2,
+        "stop_limit": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 8,
+          "acertos": 5,
+          "liquido": 866.0,
+          "media_operacao": 108.25,
+          "fator_lucro_liquido": 2.827,
+          "drawdown_max": 376.0,
+          "duracao_mediana_s": 1680.0,
+          "duracao_p90_s": 3653.9999999999995
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_pontos",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": 150.0,
+      "media_operacao": 21.42857,
+      "fator_lucro_liquido": 1.78947,
+      "drawdown_max": 170.0,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 150.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 7
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": 150.0,
+          "media_operacao": 21.42857,
+          "fator_lucro_liquido": 1.78947,
+          "drawdown_max": 170.0,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_pontos",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": -4.0,
+      "media_operacao": -0.57143,
+      "fator_lucro_liquido": 0.98561,
+      "drawdown_max": 236.0,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -4.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 7
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": -4.0,
+          "media_operacao": -0.57143,
+          "fator_lucro_liquido": 0.98561,
+          "drawdown_max": 236.0,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_pontos",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": -20.8,
+      "media_operacao": -2.97143,
+      "fator_lucro_liquido": 0.92768,
+      "drawdown_max": 243.2,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -20.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 7
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": -20.8,
+          "media_operacao": -2.97143,
+          "fator_lucro_liquido": 0.92768,
+          "drawdown_max": 243.2,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_pontos",
+      "custo": "estresse",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -314.0,
+      "media_operacao": -104.66667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 314.0,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -314.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -314.0,
+          "media_operacao": -104.66667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 314.0,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_ticks",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": 290.0,
+      "media_operacao": 41.42857,
+      "fator_lucro_liquido": 2.52632,
+      "drawdown_max": 170.0,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 290.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": 290.0,
+          "media_operacao": 41.42857,
+          "fator_lucro_liquido": 2.52632,
+          "drawdown_max": 170.0,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_ticks",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": 86.0,
+      "media_operacao": 12.28571,
+      "fator_lucro_liquido": 1.30935,
+      "drawdown_max": 236.0,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 86.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 1,
+        "duracao_maxima": 6
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": 86.0,
+          "media_operacao": 12.28571,
+          "fator_lucro_liquido": 1.30935,
+          "drawdown_max": 236.0,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_ticks",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": 69.2,
+      "media_operacao": 9.88571,
+      "fator_lucro_liquido": 1.24061,
+      "drawdown_max": 243.2,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 69.2,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 1,
+        "duracao_maxima": 6
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": 69.2,
+          "media_operacao": 9.88571,
+          "fator_lucro_liquido": 1.24061,
+          "drawdown_max": 243.2,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_ticks",
+      "custo": "estresse",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -314.0,
+      "media_operacao": -104.66667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 314.0,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -314.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -314.0,
+          "media_operacao": -104.66667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 314.0,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmo_valor",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": 10.0,
+      "media_operacao": 1.42857,
+      "fator_lucro_liquido": 1.05263,
+      "drawdown_max": 130.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 10.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": 10.0,
+          "media_operacao": 1.42857,
+          "fator_lucro_liquido": 1.05263,
+          "drawdown_max": 130.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmo_valor",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -44.0,
+      "media_operacao": -6.28571,
+      "fator_lucro_liquido": 0.7963,
+      "drawdown_max": 144.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -44.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -44.0,
+          "media_operacao": -6.28571,
+          "fator_lucro_liquido": 0.7963,
+          "drawdown_max": 144.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmo_valor",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -60.8,
+      "media_operacao": -8.68571,
+      "fator_lucro_liquido": 0.7276,
+      "drawdown_max": 148.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -60.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -60.8,
+          "media_operacao": -8.68571,
+          "fator_lucro_liquido": 0.7276,
+          "drawdown_max": 148.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmo_valor",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -56.0,
+      "media_operacao": -8.0,
+      "fator_lucro_liquido": 0.71134,
+      "drawdown_max": 156.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 120.0,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -56.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -56.0,
+          "media_operacao": -8.0,
+          "fator_lucro_liquido": 0.71134,
+          "drawdown_max": 156.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 120.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 5,
+      "liquido": 130.0,
+      "media_operacao": 18.57143,
+      "fator_lucro_liquido": 3.16667,
+      "drawdown_max": 30.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 60.0,
+      "taxa_acerto": 0.7142857142857143,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 130.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 5,
+          "liquido": 130.0,
+          "media_operacao": 18.57143,
+          "fator_lucro_liquido": 3.16667,
+          "drawdown_max": 30.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 60.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -224.0,
+      "media_operacao": -32.0,
+      "fator_lucro_liquido": 0.25333,
+      "drawdown_max": 224.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 204.0000000000001,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -224.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 2,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -224.0,
+          "media_operacao": -32.0,
+          "fator_lucro_liquido": 0.25333,
+          "drawdown_max": 224.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 204.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -240.8,
+      "media_operacao": -34.4,
+      "fator_lucro_liquido": 0.22821,
+      "drawdown_max": 240.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 204.0000000000001,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -240.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 2,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -240.8,
+          "media_operacao": -34.4,
+          "fator_lucro_liquido": 0.22821,
+          "drawdown_max": 240.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 204.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -156.0,
+      "media_operacao": -22.28571,
+      "fator_lucro_liquido": 0.36066,
+      "drawdown_max": 206.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 240.0000000000001,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -156.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -156.0,
+          "media_operacao": -22.28571,
+          "fator_lucro_liquido": 0.36066,
+          "drawdown_max": 206.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 240.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s1",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -20.0,
+      "media_operacao": -2.85714,
+      "fator_lucro_liquido": 0.89474,
+      "drawdown_max": 130.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -20.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 1,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -20.0,
+          "media_operacao": -2.85714,
+          "fator_lucro_liquido": 0.89474,
+          "drawdown_max": 130.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s1",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -84.0,
+      "media_operacao": -12.0,
+      "fator_lucro_liquido": 0.61111,
+      "drawdown_max": 144.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -84.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -84.0,
+          "media_operacao": -12.0,
+          "fator_lucro_liquido": 0.61111,
+          "drawdown_max": 144.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s1",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -100.8,
+      "media_operacao": -14.4,
+      "fator_lucro_liquido": 0.54839,
+      "drawdown_max": 148.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -100.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -100.8,
+          "media_operacao": -14.4,
+          "fator_lucro_liquido": 0.54839,
+          "drawdown_max": 148.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s1",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -106.0,
+      "media_operacao": -15.14286,
+      "fator_lucro_liquido": 0.45361,
+      "drawdown_max": 156.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 120.0,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -106.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -106.0,
+          "media_operacao": -15.14286,
+          "fator_lucro_liquido": 0.45361,
+          "drawdown_max": 156.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 120.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s2",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 5,
+      "liquido": 120.0,
+      "media_operacao": 17.14286,
+      "fator_lucro_liquido": 2.71429,
+      "drawdown_max": 50.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.7142857142857143,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 120.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "duracao_maxima": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 5,
+          "liquido": 120.0,
+          "media_operacao": 17.14286,
+          "fator_lucro_liquido": 2.71429,
+          "drawdown_max": 50.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s2",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -174.0,
+      "media_operacao": -24.85714,
+      "fator_lucro_liquido": 0.43137,
+      "drawdown_max": 264.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 312.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -174.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -174.0,
+          "media_operacao": -24.85714,
+          "fator_lucro_liquido": 0.43137,
+          "drawdown_max": 264.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 312.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s2",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -190.8,
+      "media_operacao": -27.25714,
+      "fator_lucro_liquido": 0.3908,
+      "drawdown_max": 268.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 312.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -190.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -190.8,
+          "media_operacao": -27.25714,
+          "fator_lucro_liquido": 0.3908,
+          "drawdown_max": 268.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 312.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s2",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -146.0,
+      "media_operacao": -20.85714,
+      "fator_lucro_liquido": 0.37607,
+      "drawdown_max": 168.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 348.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -146.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -146.0,
+          "media_operacao": -20.85714,
+          "fator_lucro_liquido": 0.37607,
+          "drawdown_max": 168.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 348.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s0.5",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": 30.0,
+      "media_operacao": 4.28571,
+      "fator_lucro_liquido": 1.17647,
+      "drawdown_max": 140.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 204.0000000000001,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 30.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": 30.0,
+          "media_operacao": 4.28571,
+          "fator_lucro_liquido": 1.17647,
+          "drawdown_max": 140.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 204.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s0.5",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -204.0,
+      "media_operacao": -29.14286,
+      "fator_lucro_liquido": 0.32,
+      "drawdown_max": 216.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 240.0000000000001,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -204.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 2,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -204.0,
+          "media_operacao": -29.14286,
+          "fator_lucro_liquido": 0.32,
+          "drawdown_max": 216.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 240.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s0.5",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -220.8,
+      "media_operacao": -31.54286,
+      "fator_lucro_liquido": 0.29231,
+      "drawdown_max": 223.2,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 240.0000000000001,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -220.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 2,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -220.8,
+          "media_operacao": -31.54286,
+          "fator_lucro_liquido": 0.29231,
+          "drawdown_max": 223.2,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 240.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s0.5",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -136.0,
+      "media_operacao": -19.42857,
+      "fator_lucro_liquido": 0.44262,
+      "drawdown_max": 206.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 240.0000000000001,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -136.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 1,
+      "motivos": {
+        "alvo": 3,
+        "duracao_maxima": 1,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -136.0,
+          "media_operacao": -19.42857,
+          "fator_lucro_liquido": 0.44262,
+          "drawdown_max": 206.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 240.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s2",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": 10.0,
+      "media_operacao": 1.42857,
+      "fator_lucro_liquido": 1.05263,
+      "drawdown_max": 170.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 10.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 2,
+        "stop_limit": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": 10.0,
+          "media_operacao": 1.42857,
+          "fator_lucro_liquido": 1.05263,
+          "drawdown_max": 170.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s2",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -134.0,
+      "media_operacao": -19.14286,
+      "fator_lucro_liquido": 0.56209,
+      "drawdown_max": 264.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 312.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -134.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -134.0,
+          "media_operacao": -19.14286,
+          "fator_lucro_liquido": 0.56209,
+          "drawdown_max": 264.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 312.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s2",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -150.8,
+      "media_operacao": -21.54286,
+      "fator_lucro_liquido": 0.51852,
+      "drawdown_max": 268.8,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 312.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -150.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -150.8,
+          "media_operacao": -21.54286,
+          "fator_lucro_liquido": 0.51852,
+          "drawdown_max": 268.8,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 312.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s2",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -96.0,
+      "media_operacao": -13.71429,
+      "fator_lucro_liquido": 0.58974,
+      "drawdown_max": 166.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 348.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -96.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -96.0,
+          "media_operacao": -13.71429,
+          "fator_lucro_liquido": 0.58974,
+          "drawdown_max": 166.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 348.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s0.5",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": 40.0,
+      "media_operacao": 5.71429,
+      "fator_lucro_liquido": 1.2,
+      "drawdown_max": 170.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 276.0000000000001,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 40.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "duracao_maxima": 1,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": 40.0,
+          "media_operacao": 5.71429,
+          "fator_lucro_liquido": 1.2,
+          "drawdown_max": 170.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 276.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s0.5",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 1,
+      "liquido": -264.0,
+      "media_operacao": -37.71429,
+      "fator_lucro_liquido": 0.22807,
+      "drawdown_max": 264.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 276.0000000000001,
+      "taxa_acerto": 0.14285714285714285,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -264.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 1,
+      "motivos": {
+        "alvo": 1,
+        "duracao_maxima": 1,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 1,
+          "liquido": -264.0,
+          "media_operacao": -37.71429,
+          "fator_lucro_liquido": 0.22807,
+          "drawdown_max": 264.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 276.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s0.5",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 1,
+      "liquido": -280.8,
+      "media_operacao": -40.11429,
+      "fator_lucro_liquido": 0.21212,
+      "drawdown_max": 280.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 276.0000000000001,
+      "taxa_acerto": 0.14285714285714285,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -280.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 1,
+      "motivos": {
+        "alvo": 1,
+        "duracao_maxima": 1,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 1,
+          "liquido": -280.8,
+          "media_operacao": -40.11429,
+          "fator_lucro_liquido": 0.21212,
+          "drawdown_max": 280.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 276.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s0.5",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": -146.0,
+      "media_operacao": -20.85714,
+      "fator_lucro_liquido": 0.5,
+      "drawdown_max": 254.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 240.0000000000001,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -146.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": -146.0,
+          "media_operacao": -20.85714,
+          "fator_lucro_liquido": 0.5,
+          "drawdown_max": 254.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 240.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s1",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": -10.0,
+      "media_operacao": -1.42857,
+      "fator_lucro_liquido": 0.96,
+      "drawdown_max": 190.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 228.00000000000006,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -10.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": -10.0,
+          "media_operacao": -1.42857,
+          "fator_lucro_liquido": 0.96,
+          "drawdown_max": 190.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 228.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s1",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -204.0,
+      "media_operacao": -29.14286,
+      "fator_lucro_liquido": 0.43333,
+      "drawdown_max": 288.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 228.00000000000006,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -204.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -204.0,
+          "media_operacao": -29.14286,
+          "fator_lucro_liquido": 0.43333,
+          "drawdown_max": 288.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 228.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s1",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -220.8,
+      "media_operacao": -31.54286,
+      "fator_lucro_liquido": 0.40645,
+      "drawdown_max": 297.6,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 228.00000000000006,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -220.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -220.8,
+          "media_operacao": -31.54286,
+          "fator_lucro_liquido": 0.40645,
+          "drawdown_max": 297.6,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 228.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s1",
+      "custo": "estresse",
+      "operacoes": 4,
+      "acertos": 0,
+      "liquido": -302.0,
+      "media_operacao": -75.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 302.0,
+      "duracao_mediana_s": 150.0,
+      "duracao_p90_s": 222.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 4.0,
+      "liquido_por_pregao": -302.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 4,
+          "acertos": 0,
+          "liquido": -302.0,
+          "media_operacao": -75.5,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 302.0,
+          "duracao_mediana_s": 150.0,
+          "duracao_p90_s": 222.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s2",
+      "custo": "sem_fricao",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": 130.0,
+      "media_operacao": 18.57143,
+      "fator_lucro_liquido": 1.68421,
+      "drawdown_max": 170.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 130.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 2,
+        "stop_limit": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": 130.0,
+          "media_operacao": 18.57143,
+          "fator_lucro_liquido": 1.68421,
+          "drawdown_max": 170.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s2",
+      "custo": "comparavel_win",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": -104.0,
+      "media_operacao": -14.85714,
+      "fator_lucro_liquido": 0.69231,
+      "drawdown_max": 296.0,
+      "duracao_mediana_s": 240.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -104.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "duracao_maxima": 2,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": -104.0,
+          "media_operacao": -14.85714,
+          "fator_lucro_liquido": 0.69231,
+          "drawdown_max": 296.0,
+          "duracao_mediana_s": 240.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s2",
+      "custo": "principal",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -303.2,
+      "media_operacao": -101.06667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 303.2,
+      "duracao_mediana_s": 240.0,
+      "duracao_p90_s": 384.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -303.2,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -303.2,
+          "media_operacao": -101.06667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 303.2,
+          "duracao_mediana_s": 240.0,
+          "duracao_p90_s": 384.0
+        }
+      }
+    },
+    {
+      "cenario": "principal",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s2",
+      "custo": "estresse",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -216.0,
+      "media_operacao": -30.85714,
+      "fator_lucro_liquido": 0.4,
+      "drawdown_max": 292.0,
+      "duracao_mediana_s": 240.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -216.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 2,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -216.0,
+          "media_operacao": -30.85714,
+          "fator_lucro_liquido": 0.4,
+          "drawdown_max": 292.0,
+          "duracao_mediana_s": 240.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "mesmos_pontos",
+      "custo": "principal",
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -528.8,
+      "media_operacao": -264.4,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 528.8,
+      "duracao_mediana_s": 10020.0,
+      "duracao_p90_s": 11556.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 2.0,
+      "liquido_por_pregao": -528.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "horario": 1,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 2,
+          "acertos": 0,
+          "liquido": -528.8,
+          "media_operacao": -264.4,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 528.8,
+          "duracao_mediana_s": 10020.0,
+          "duracao_p90_s": 11556.0
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "mesmos_ticks",
+      "custo": "principal",
+      "operacoes": 4,
+      "acertos": 2,
+      "liquido": 1202.4,
+      "media_operacao": 300.6,
+      "fator_lucro_liquido": 4.09259,
+      "drawdown_max": 388.8,
+      "duracao_mediana_s": 2550.0,
+      "duracao_p90_s": 6534.000000000001,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 4.0,
+      "liquido_por_pregao": 1202.4,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "horario": 1,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 4,
+          "acertos": 2,
+          "liquido": 1202.4,
+          "media_operacao": 300.6,
+          "fator_lucro_liquido": 4.09259,
+          "drawdown_max": 388.8,
+          "duracao_mediana_s": 2550.0,
+          "duracao_p90_s": 6534.000000000001
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "mesmo_valor",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 6,
+      "liquido": 446.0,
+      "media_operacao": 44.6,
+      "fator_lucro_liquido": 1.91468,
+      "drawdown_max": 333.2,
+      "duracao_mediana_s": 270.0,
+      "duracao_p90_s": 1031.9999999999995,
+      "taxa_acerto": 0.6,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 446.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 6,
+        "noticia": 1,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 6,
+          "liquido": 446.0,
+          "media_operacao": 44.6,
+          "fator_lucro_liquido": 1.91468,
+          "drawdown_max": 333.2,
+          "duracao_mediana_s": 270.0,
+          "duracao_p90_s": 1031.9999999999995
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 5,
+      "liquido": 26.0,
+      "media_operacao": 2.6,
+      "fator_lucro_liquido": 1.06989,
+      "drawdown_max": 102.0,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 221.99999999999986,
+      "taxa_acerto": 0.5,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 26.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 5,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 5,
+          "liquido": 26.0,
+          "media_operacao": 2.6,
+          "fator_lucro_liquido": 1.06989,
+          "drawdown_max": 102.0,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 221.99999999999986
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s1",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 7,
+      "liquido": 216.0,
+      "media_operacao": 21.6,
+      "fator_lucro_liquido": 1.64826,
+      "drawdown_max": 154.4,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 575.9999999999999,
+      "taxa_acerto": 0.7,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 216.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 7,
+        "noticia": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 7,
+          "liquido": 216.0,
+          "media_operacao": 21.6,
+          "fator_lucro_liquido": 1.64826,
+          "drawdown_max": 154.4,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 575.9999999999999
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a0.5_s2",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 9,
+      "liquido": 676.0,
+      "media_operacao": 67.6,
+      "fator_lucro_liquido": 28.70492,
+      "drawdown_max": 24.4,
+      "duracao_mediana_s": 240.0,
+      "duracao_p90_s": 1025.9999999999995,
+      "taxa_acerto": 0.9,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 676.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 9,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 9,
+          "liquido": 676.0,
+          "media_operacao": 67.6,
+          "fator_lucro_liquido": 28.70492,
+          "drawdown_max": 24.4,
+          "duracao_mediana_s": 240.0,
+          "duracao_p90_s": 1025.9999999999995
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s0.5",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 4,
+      "liquido": 166.0,
+      "media_operacao": 16.6,
+      "fator_lucro_liquido": 1.36372,
+      "drawdown_max": 182.0,
+      "duracao_mediana_s": 180.0,
+      "duracao_p90_s": 546.0,
+      "taxa_acerto": 0.4,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 166.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 6
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 4,
+          "liquido": 166.0,
+          "media_operacao": 16.6,
+          "fator_lucro_liquido": 1.36372,
+          "drawdown_max": 182.0,
+          "duracao_mediana_s": 180.0,
+          "duracao_p90_s": 546.0
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a1_s2",
+      "custo": "principal",
+      "operacoes": 9,
+      "acertos": 8,
+      "liquido": 1060.4,
+      "media_operacao": 117.82222,
+      "fator_lucro_liquido": 24.88288,
+      "drawdown_max": 44.4,
+      "duracao_mediana_s": 720.0,
+      "duracao_p90_s": 2736.0,
+      "taxa_acerto": 0.8888888888888888,
+      "operacoes_por_pregao": 9.0,
+      "liquido_por_pregao": 1060.4,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 7,
+        "horario": 1,
+        "noticia": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 9,
+          "acertos": 8,
+          "liquido": 1060.4,
+          "media_operacao": 117.82222,
+          "fator_lucro_liquido": 24.88288,
+          "drawdown_max": 44.4,
+          "duracao_mediana_s": 720.0,
+          "duracao_p90_s": 2736.0
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s0.5",
+      "custo": "principal",
+      "operacoes": 10,
+      "acertos": 2,
+      "liquido": 6.0,
+      "media_operacao": 0.6,
+      "fator_lucro_liquido": 1.0096,
+      "drawdown_max": 506.4,
+      "duracao_mediana_s": 360.0,
+      "duracao_p90_s": 606.0,
+      "taxa_acerto": 0.2,
+      "operacoes_por_pregao": 10.0,
+      "liquido_por_pregao": 6.0,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "stop_limit": 8
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 10,
+          "acertos": 2,
+          "liquido": 6.0,
+          "media_operacao": 0.6,
+          "fator_lucro_liquido": 1.0096,
+          "drawdown_max": 506.4,
+          "duracao_mediana_s": 360.0,
+          "duracao_p90_s": 606.0
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s1",
+      "custo": "principal",
+      "operacoes": 9,
+      "acertos": 4,
+      "liquido": 410.4,
+      "media_operacao": 45.6,
+      "fator_lucro_liquido": 1.63925,
+      "drawdown_max": 487.6,
+      "duracao_mediana_s": 780.0,
+      "duracao_p90_s": 2100.000000000001,
+      "taxa_acerto": 0.4444444444444444,
+      "operacoes_por_pregao": 9.0,
+      "liquido_por_pregao": 410.4,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 3,
+        "horario": 1,
+        "noticia": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 9,
+          "acertos": 4,
+          "liquido": 410.4,
+          "media_operacao": 45.6,
+          "fator_lucro_liquido": 1.63925,
+          "drawdown_max": 487.6,
+          "duracao_mediana_s": 780.0,
+          "duracao_p90_s": 2100.000000000001
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "v58_original",
+      "variante": "grade_a2_s2",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 5,
+      "liquido": 1039.2,
+      "media_operacao": 148.45714,
+      "fator_lucro_liquido": 4.0673,
+      "drawdown_max": 338.8,
+      "duracao_mediana_s": 1980.0,
+      "duracao_p90_s": 3912.000000000001,
+      "taxa_acerto": 0.7142857142857143,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 1039.2,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "horario": 1,
+        "noticia": 1,
+        "stop_limit": 1
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 5,
+          "liquido": 1039.2,
+          "media_operacao": 148.45714,
+          "fator_lucro_liquido": 4.0673,
+          "drawdown_max": 338.8,
+          "duracao_mediana_s": 1980.0,
+          "duracao_p90_s": 3912.000000000001
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_pontos",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": -20.8,
+      "media_operacao": -2.97143,
+      "fator_lucro_liquido": 0.92768,
+      "drawdown_max": 243.2,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -20.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 7
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": -20.8,
+          "media_operacao": -2.97143,
+          "fator_lucro_liquido": 0.92768,
+          "drawdown_max": 243.2,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_ticks",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": 69.2,
+      "media_operacao": 9.88571,
+      "fator_lucro_liquido": 1.24061,
+      "drawdown_max": 243.2,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": 69.2,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 1,
+        "duracao_maxima": 6
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 3,
+          "liquido": 69.2,
+          "media_operacao": 9.88571,
+          "fator_lucro_liquido": 1.24061,
+          "drawdown_max": 243.2,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmo_valor",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -60.8,
+      "media_operacao": -8.68571,
+      "fator_lucro_liquido": 0.7276,
+      "drawdown_max": 148.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -60.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -60.8,
+          "media_operacao": -8.68571,
+          "fator_lucro_liquido": 0.7276,
+          "drawdown_max": 148.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s0.5",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -240.8,
+      "media_operacao": -34.4,
+      "fator_lucro_liquido": 0.22821,
+      "drawdown_max": 240.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 204.0000000000001,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -240.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 2,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -240.8,
+          "media_operacao": -34.4,
+          "fator_lucro_liquido": 0.22821,
+          "drawdown_max": 240.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 204.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s1",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -100.8,
+      "media_operacao": -14.4,
+      "fator_lucro_liquido": 0.54839,
+      "drawdown_max": 148.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 192.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -100.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "stop_limit": 3
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -100.8,
+          "media_operacao": -14.4,
+          "fator_lucro_liquido": 0.54839,
+          "drawdown_max": 148.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 192.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a0.5_s2",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -190.8,
+      "media_operacao": -27.25714,
+      "fator_lucro_liquido": 0.3908,
+      "drawdown_max": 268.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 312.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -190.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -190.8,
+          "media_operacao": -27.25714,
+          "fator_lucro_liquido": 0.3908,
+          "drawdown_max": 268.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 312.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s0.5",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -220.8,
+      "media_operacao": -31.54286,
+      "fator_lucro_liquido": 0.29231,
+      "drawdown_max": 223.2,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 240.0000000000001,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -220.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 2,
+      "motivos": {
+        "alvo": 2,
+        "duracao_maxima": 1,
+        "stop_limit": 4
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -220.8,
+          "media_operacao": -31.54286,
+          "fator_lucro_liquido": 0.29231,
+          "drawdown_max": 223.2,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 240.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a1_s2",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 4,
+      "liquido": -150.8,
+      "media_operacao": -21.54286,
+      "fator_lucro_liquido": 0.51852,
+      "drawdown_max": 268.8,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 312.00000000000006,
+      "taxa_acerto": 0.5714285714285714,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -150.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 4,
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 4,
+          "liquido": -150.8,
+          "media_operacao": -21.54286,
+          "fator_lucro_liquido": 0.51852,
+          "drawdown_max": 268.8,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 312.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s0.5",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 1,
+      "liquido": -280.8,
+      "media_operacao": -40.11429,
+      "fator_lucro_liquido": 0.21212,
+      "drawdown_max": 280.8,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 276.0000000000001,
+      "taxa_acerto": 0.14285714285714285,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -280.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 1,
+      "motivos": {
+        "alvo": 1,
+        "duracao_maxima": 1,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 1,
+          "liquido": -280.8,
+          "media_operacao": -40.11429,
+          "fator_lucro_liquido": 0.21212,
+          "drawdown_max": 280.8,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 276.0000000000001
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s1",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 2,
+      "liquido": -220.8,
+      "media_operacao": -31.54286,
+      "fator_lucro_liquido": 0.40645,
+      "drawdown_max": 297.6,
+      "duracao_mediana_s": 120.0,
+      "duracao_p90_s": 228.00000000000006,
+      "taxa_acerto": 0.2857142857142857,
+      "operacoes_por_pregao": 7.0,
+      "liquido_por_pregao": -220.8,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 2,
+        "stop_limit": 5
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 7,
+          "acertos": 2,
+          "liquido": -220.8,
+          "media_operacao": -31.54286,
+          "fator_lucro_liquido": 0.40645,
+          "drawdown_max": 297.6,
+          "duracao_mediana_s": 120.0,
+          "duracao_p90_s": 228.00000000000006
+        }
+      }
+    },
+    {
+      "cenario": "sem_historico_anterior",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "grade_a2_s2",
+      "custo": "principal",
+      "operacoes": 3,
+      "acertos": 0,
+      "liquido": -303.2,
+      "media_operacao": -101.06667,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 303.2,
+      "duracao_mediana_s": 240.0,
+      "duracao_p90_s": 384.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 3.0,
+      "liquido_por_pregao": -303.2,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 1,
+        "stop_limit": 2
+      },
+      "por_pregao": {
+        "2026-11-30": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -303.2,
+          "media_operacao": -101.06667,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 303.2,
+          "duracao_mediana_s": 240.0,
+          "duracao_p90_s": 384.0
+        }
+      }
+    },
+    {
+      "cenario": "diagnostico_lacunas",
+      "perfil": "v58_original",
+      "variante": "mesmos_pontos",
+      "custo": "principal",
+      "operacoes": 7,
+      "acertos": 3,
+      "liquido": 739.2,
+      "media_operacao": 105.6,
+      "fator_lucro_liquido": 1.73362,
+      "drawdown_max": 703.2,
+      "duracao_mediana_s": 8400.0,
+      "duracao_p90_s": 13392.0,
+      "taxa_acerto": 0.42857142857142855,
+      "operacoes_por_pregao": 2.3333333333333335,
+      "liquido_por_pregao": 246.4,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "horario": 2,
+        "noticia": 5
+      },
+      "por_pregao": {
+        "2026-11-25": {
+          "operacoes": 1,
+          "acertos": 1,
+          "liquido": 1385.6,
+          "media_operacao": 1385.6,
+          "fator_lucro_liquido": null,
+          "drawdown_max": 0.0,
+          "duracao_mediana_s": 13500.0,
+          "duracao_p90_s": 13500.0
+        },
+        "2026-11-26": {
+          "operacoes": 3,
+          "acertos": 0,
+          "liquido": -703.2,
+          "media_operacao": -234.4,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 703.2,
+          "duracao_mediana_s": 8400.0,
+          "duracao_p90_s": 12336.0
+        },
+        "2026-11-27": {
+          "operacoes": 3,
+          "acertos": 2,
+          "liquido": 56.8,
+          "media_operacao": 18.93333,
+          "fator_lucro_liquido": 1.1866,
+          "drawdown_max": 304.4,
+          "duracao_mediana_s": 5100.0,
+          "duracao_p90_s": 10668.0
+        }
+      }
+    },
+    {
+      "cenario": "diagnostico_lacunas",
+      "perfil": "v58_original",
+      "variante": "mesmo_valor",
+      "custo": "principal",
+      "operacoes": 18,
+      "acertos": 8,
+      "liquido": -299.2,
+      "media_operacao": -16.62222,
+      "fator_lucro_liquido": 0.7928,
+      "drawdown_max": 473.2,
+      "duracao_mediana_s": 630.0,
+      "duracao_p90_s": 1278.0,
+      "taxa_acerto": 0.4444444444444444,
+      "operacoes_por_pregao": 6.0,
+      "liquido_por_pregao": -99.73333333333333,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 7,
+        "noticia": 2,
+        "stop_limit": 9
+      },
+      "por_pregao": {
+        "2026-11-25": {
+          "operacoes": 4,
+          "acertos": 1,
+          "liquido": -407.6,
+          "media_operacao": -101.9,
+          "fator_lucro_liquido": 0.12003,
+          "drawdown_max": 463.2,
+          "duracao_mediana_s": 360.0,
+          "duracao_p90_s": 1068.0000000000002
+        },
+        "2026-11-26": {
+          "operacoes": 6,
+          "acertos": 3,
+          "liquido": -6.4,
+          "media_operacao": -1.06667,
+          "fator_lucro_liquido": 0.98648,
+          "drawdown_max": 473.2,
+          "duracao_mediana_s": 750.0,
+          "duracao_p90_s": 1410.0
+        },
+        "2026-11-27": {
+          "operacoes": 8,
+          "acertos": 4,
+          "liquido": 114.8,
+          "media_operacao": 14.35,
+          "fator_lucro_liquido": 1.22616,
+          "drawdown_max": 353.2,
+          "duracao_mediana_s": 630.0,
+          "duracao_p90_s": 1176.0
+        }
+      }
+    },
+    {
+      "cenario": "diagnostico_lacunas",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmos_pontos",
+      "custo": "principal",
+      "operacoes": 1,
+      "acertos": 0,
+      "liquido": -64.4,
+      "media_operacao": -64.4,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 64.4,
+      "duracao_mediana_s": 420.0,
+      "duracao_p90_s": 420.0,
+      "taxa_acerto": 0.0,
+      "operacoes_por_pregao": 0.3333333333333333,
+      "liquido_por_pregao": -21.46666666666667,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "duracao_maxima": 1
+      },
+      "por_pregao": {
+        "2026-11-25": {
+          "operacoes": 0,
+          "acertos": 0,
+          "liquido": 0.0,
+          "media_operacao": null,
+          "fator_lucro_liquido": null,
+          "drawdown_max": 0.0,
+          "duracao_mediana_s": null,
+          "duracao_p90_s": null
+        },
+        "2026-11-26": {
+          "operacoes": 1,
+          "acertos": 0,
+          "liquido": -64.4,
+          "media_operacao": -64.4,
+          "fator_lucro_liquido": 0.0,
+          "drawdown_max": 64.4,
+          "duracao_mediana_s": 420.0,
+          "duracao_p90_s": 420.0
+        },
+        "2026-11-27": {
+          "operacoes": 0,
+          "acertos": 0,
+          "liquido": 0.0,
+          "media_operacao": null,
+          "fator_lucro_liquido": null,
+          "drawdown_max": 0.0,
+          "duracao_mediana_s": null,
+          "duracao_p90_s": null
+        }
+      }
+    },
+    {
+      "cenario": "diagnostico_lacunas",
+      "perfil": "scalper_v11_otimizada",
+      "variante": "mesmo_valor",
+      "custo": "principal",
+      "operacoes": 1,
+      "acertos": 1,
+      "liquido": 35.6,
+      "media_operacao": 35.6,
+      "fator_lucro_liquido": null,
+      "drawdown_max": 0.0,
+      "duracao_mediana_s": 60.0,
+      "duracao_p90_s": 60.0,
+      "taxa_acerto": 1.0,
+      "operacoes_por_pregao": 0.3333333333333333,
+      "liquido_por_pregao": 11.866666666666667,
+      "max_contratos": 2,
+      "ambiguidades_ohlc": 0,
+      "motivos": {
+        "alvo": 1
+      },
+      "por_pregao": {
+        "2026-11-25": {
+          "operacoes": 0,
+          "acertos": 0,
+          "liquido": 0.0,
+          "media_operacao": null,
+          "fator_lucro_liquido": null,
+          "drawdown_max": 0.0,
+          "duracao_mediana_s": null,
+          "duracao_p90_s": null
+        },
+        "2026-11-26": {
+          "operacoes": 1,
+          "acertos": 1,
+          "liquido": 35.6,
+          "media_operacao": 35.6,
+          "fator_lucro_liquido": null,
+          "drawdown_max": 0.0,
+          "duracao_mediana_s": 60.0,
+          "duracao_p90_s": 60.0
+        },
+        "2026-11-27": {
+          "operacoes": 0,
+          "acertos": 0,
+          "liquido": 0.0,
+          "media_operacao": null,
+          "fator_lucro_liquido": null,
+          "drawdown_max": 0.0,
+          "duracao_mediana_s": null,
+          "duracao_p90_s": null
+        }
+      }
+    }
+  ]
+}

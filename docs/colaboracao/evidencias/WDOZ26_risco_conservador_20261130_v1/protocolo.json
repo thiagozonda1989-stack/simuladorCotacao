@@ -1,0 +1,67 @@
+{
+  "referencia": "7c4f5c13a1c9eaa43cade003ea967abb0974d4af",
+  "rodada23": "docs/colaboracao/evidencias/WDOZ26_preco_medio_20261130_v1",
+  "workers": 4,
+  "grades": {
+    "p_alvo_pontos": [
+      5,
+      8,
+      11,
+      15
+    ],
+    "p_stop_pontos": [
+      8,
+      12,
+      18,
+      25
+    ],
+    "p_zscore_vol": [
+      0.85,
+      1.15
+    ],
+    "p_barras_espera": [
+      1,
+      3
+    ]
+  },
+  "fixos_grade": {
+    "p_offset_limite_stop": 1,
+    "p_max_entradas_dia": 18
+  },
+  "faixas": {
+    "500": {
+      "p_risco_max_operacao": 500,
+      "p_perda_max_dia": 600,
+      "p_lote_maximo": 2,
+      "p_passo_media_pontos": 3
+    },
+    "750": {
+      "p_risco_max_operacao": 750,
+      "p_perda_max_dia": 850,
+      "p_lote_maximo": 3,
+      "p_passo_media_pontos": 5
+    },
+    "1000": {
+      "p_risco_max_operacao": 1000,
+      "p_perda_max_dia": 1100,
+      "p_lote_maximo": 3,
+      "p_passo_media_pontos": 5
+    }
+  },
+  "selecao": {
+    "min_operacoes_manha_por_custo": 7,
+    "min_acerto_manha_por_custo": 0.45,
+    "max_drawdown_manha_por_custo": 400,
+    "objetivo": "min(liquido_principal, liquido_estresse) - 0.5 * max(drawdown_principal, drawdown_estresse)"
+  },
+  "metas_comparacao_dia": {
+    "operacoes": 12,
+    "liquido": 3000,
+    "acerto": 0.45
+  },
+  "diagnostico_pos_selecao": {
+    "classificacao": "sensibilidade retrospectiva da sessao completa, sem promover perfis",
+    "simultaneo": "mais operacoes e maior liquido que a rodada 23 com drawdown menor nos dois custos",
+    "simultaneo_com_meta_frequencia": "simultaneo e pelo menos 12 operacoes em cada custo"
+  }
+}

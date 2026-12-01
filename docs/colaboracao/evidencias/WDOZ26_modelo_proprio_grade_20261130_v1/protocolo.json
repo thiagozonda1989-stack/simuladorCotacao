@@ -1,0 +1,68 @@
+{
+  "referencia": "c7c2a9f07f44580b307fe00a621834a381173c64",
+  "rodada22": "docs/colaboracao/evidencias/WDOZ26_ag_20261130_v1",
+  "rodada25": "docs/colaboracao/evidencias/WDOZ26_todos_pregoes_20261130_v1",
+  "estrategia": "estrategias/execucao/modelo_wdo_vwap_v1_0.ntsl",
+  "ultimo_ajuste": "2026-11-19",
+  "workers": 12,
+  "grade": {
+    "p_modo": [
+      0,
+      1
+    ],
+    "p_periodo": [
+      5,
+      9
+    ],
+    "p_mintrades": [
+      15,
+      40,
+      120,
+      400
+    ],
+    "p_alvo_ticks": [
+      8,
+      14,
+      22
+    ],
+    "p_stop_ticks": [
+      8,
+      14,
+      20
+    ],
+    "p_maxminutos": [
+      3,
+      8
+    ],
+    "p_fator_excursao": [
+      0.75,
+      1.5
+    ]
+  },
+  "fixos": {
+    "p_lote_maximo": 1,
+    "p_atr_minimo_ticks": 2,
+    "p_atr_maximo_ticks": 40,
+    "p_folga_ticks": 2,
+    "p_trava_dia": 250,
+    "p_maxentradas": 24,
+    "p_inicio": 915,
+    "p_fim_entradas": 1645,
+    "p_zeragem": 1700
+  },
+  "criterios": {
+    "min_operacoes": 24,
+    "min_dias_operados": 6,
+    "min_acerto": 0.45,
+    "max_drawdown": 500,
+    "objetivo": "menor liquido dos custos menos metade do maior drawdown; filtro em ambos os custos"
+  },
+  "custos": [
+    "principal",
+    "estresse"
+  ],
+  "metas": {
+    "liquido_dia": 3000,
+    "acerto": 0.45
+  }
+}

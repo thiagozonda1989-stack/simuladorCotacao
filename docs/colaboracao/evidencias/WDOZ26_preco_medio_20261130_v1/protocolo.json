@@ -1,0 +1,121 @@
+{
+  "rodada22": "docs/colaboracao/evidencias/WDOZ26_ag_20261130_v1",
+  "congelamento_sha256": "f554365dd1026c7c3d17551a20148c72524309fcdf4a4e349f47a44008a3a7d4",
+  "estrategias": {
+    "v58": "estrategias/execucao/Modelo_Unificado_v5_8.ntsl",
+    "v59": "estrategias/execucao/Modelo_Unificado_v5_9.ntsl"
+  },
+  "recortes": [
+    "sessao_completa",
+    "tarde"
+  ],
+  "custos": [
+    "principal",
+    "estresse"
+  ],
+  "cenarios": {
+    "v58_fixo_5": {
+      "estrategia": "v58",
+      "inputs": {
+        "p_lote": 5
+      }
+    },
+    "v59_desativada_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_lote": 5,
+        "p_media_ativa": 0
+      }
+    },
+    "controle_fixo_1": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 1
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "controle_fixo_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 5,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "preco_medio_1_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "sensibilidade_passo_2_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 2.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "sensibilidade_passo_7_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 7.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    }
+  }
+}
