@@ -1,5 +1,7 @@
 # Acompanhamento do simuladorCotacao
 
+**11/12/2026 · Próxima validação.** Coleta priorizada para WDO. Validação final do WIN aguarda a reserva. [Protocolo, coleta e revisão](https://github.com/thiagozonda1989-stack/simuladorCotacao/blob/54e23675adb5fcbbde12da79072e2248134ad54f/docs/colaboracao/PROTOCOLO_VALIDACAO_WDO.md)
+
 [Ver cronograma de entrega · 25/11 a 04/12/2026](CRONOGRAMA_ENTREGA.md)
 
 **Estado em 30/11/2026 — Simulador 65/100 · Estratégias 35/100 (v5.8 OHLC: 51,7% · Scalper v1.1: 59,0% em 20 pregões conhecidos) · Dados 60/100.**
