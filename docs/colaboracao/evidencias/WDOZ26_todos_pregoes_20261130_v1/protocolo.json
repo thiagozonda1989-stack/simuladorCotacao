@@ -1,0 +1,32 @@
+{
+  "referencia": "21b823e3595001542025fa356c6f8a45b3f9eb6e",
+  "rodada24": "docs/colaboracao/evidencias/WDOZ26_risco_conservador_20261130_v1",
+  "perfis_comparacao": [
+    "rodada23_1_a_5",
+    "rodada23_fixo_1",
+    "somente_teto_500",
+    "somente_teto_750",
+    "somente_teto_1000",
+    "equilibrio",
+    "frequencia",
+    "menor_drawdown"
+  ],
+  "perfis_grade": {
+    "conservador_53": 53
+  },
+  "escopos": [
+    "todos",
+    "parciais",
+    "completo",
+    "novembro_24_a_27"
+  ],
+  "sessao_completa": {
+    "barras": 570,
+    "inicio": "09:00",
+    "fim": "18:29"
+  },
+  "metas": {
+    "liquido_dia": 3000,
+    "acerto": 0.45
+  }
+}

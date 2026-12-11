@@ -1,0 +1,2890 @@
+===== README.md =====
+# Rodada 23 · preço médio na v5.9 experimental para WDO
+
+A v5.9 começa com um contrato e permite reforços de um, até o máximo de cinco. No replay do único pregão completo disponível, 30/11/2026, o cenário principal fez **R$ 997,60 líquidos em nove operações**, com **7/9 acertos** e **R$ 488,80 de drawdown**. O lote chegou a quatro. Os testes sintéticos cobrem a progressão até cinco nos dois lados. [Matriz de resultados](replays.csv)
+
+## Regra e configuração
+
+A fonte `Modelo_Unificado_v5_9.ntsl` deriva da v5.8. Para o teste, herda o perfil vencedor do AG da rodada 22, com alvo de 15 pontos, stop de 35, folga do stop-limit de 1 ponto e mínimo de negócios 400. O perfil anterior e a v5.8 permanecem versionados. A função vem com `p_Media_Ativa=0` por padrão. [Fonte NTSL](../../../../estrategias/execucao/Modelo_Unificado_v5_9.ntsl) · [Perfil de origem](../WDOZ26_ag_20261130_v1/congelado.json)
+
+| Input | Valor no cenário principal |
+|---|---:|
+| `p_Exec_Tick` e `p_Media_Ativa` | 0 e 1 |
+| `p_Lote_Inicial` | 1 |
+| `p_Lote_Maximo` | 5 |
+| `p_Lote_Incremento` | 1 |
+| `p_Passo_Media_Pontos` | 5 pts |
+| `p_Risco_Max_Operacao` | R$ 1.900 |
+| `p_Perda_Max_Dia` | R$ 2.000 |
+| `p_Valor_Ponto` | R$ 10 por contrato |
+| `p_Custo_Lado` | R$ 1,10 por contrato e lado |
+
+- **Solicitação.** Com posição aberta, o fechamento deve estar adverso à média, a pelo menos um passo do último preenchimento e acima do stop na compra ou abaixo dele na venda. A barra deve mostrar reação na direção da posição, fechando acima da abertura na compra e abaixo na venda. Valem o filtro de negócios e as janelas de entrada e notícia originais. Limita o incremento ao espaço restante e solicita no máximo um reforço por candle.
+- **Abertura.** No modo experimental do simulador, o motor confere se existe stop-limit elegível para a posição atual. Cancela o reforço se a abertura ou o preço com slippage já ultrapassou o stop, se o stop já disparou, se a proteção de alvo já executaria na abertura, se há uma ordem concorrente incompatível ou se o preço de preenchimento não melhora a média. Uma lacuna cancela a solicitação de reforço. Os demais efeitos das lacunas seguem as regras OHLC existentes.
+- **Preço médio e proteção.** A média pondera apenas contratos realmente preenchidos. O preço do último reforço é recuperado pela diferença entre as quantidades e médias antes e depois do preenchimento. Após o reforço, a avaliação com a última barra fechada redimensiona stop e alvo para toda a posição antes de testar máxima e mínima. O stop fica ancorado na primeira entrada. O alvo acompanha a média ponderada e é arredondado para a grade, para cima na venda de cobertura e para baixo na compra de cobertura. Os três plots exibem média, stop e alvo.
+- **Risco.** O limite por operação projeta a distância até o limite do stop com o lote proposto, incluindo taxas dos dois lados. A projeção supõe que a posição possa sair no preço limite. Em gap, o stop-limit pode disparar sem preencher. A trava diária usa resultado realizado líquido mais posição em aberto avaliada no fechamento. Acionada, pede zeragem e bloqueia novas entradas até a troca de pregão. A próxima abertura pode realizar perda superior à estimativa. A prioridade e a proteção do reforço foram testadas no simulador. O comportamento em conta real, preenchimento parcial e a sequência nativa no Profit seguem pendentes.
+
+A combinação usada no motor é `--avaliacao-pos-preenchimento --reforco-posicao-na-abertura`, com ordens na próxima barra, latência adicional zero, fricção principal de 1 tick e R$ 1,10 por contrato e lado. O estresse usa 2 ticks e R$ 2,00 por contrato e lado, com esse mesmo custo na projeção de risco. Preserva-se a semântica OHLC do stop-limit. [Protocolo](protocolo.json) · [Parâmetros efetivos por execução](resultado.json)
+
+## Comparação no WDOZ26
+
+A fonte de 1 minuto é a da rodada 22, SHA-256 `bdf3cfb19500a2cdf4ff060c2894153a2a3ba57fd6b823e4cbd42316bab3648d`. Há 10.000 candles em 58 datas e um único pregão completo, 30/11. Foram usadas 86 barras consecutivas de 27/11 para aquecimento. Hora local America/Sao_Paulo. A agressão veio da exportação nativa. A VWAP foi reconstruída com volume e quantidade. A tarde começa às 13:30 com indicadores aquecidos e posição inicialmente zerada. A sessão já era conhecida. [Cobertura e origem](../WDOZ26_ag_20261130_v1/README.md)
+
+| Cenário principal, dia completo | Líquido | Acertos | Drawdown | Reforços | Lote observado |
+|---|---:|---:|---:|---:|---:|
+| v5.8 fixa · 5 | R$ 3.176,00 | 6/9 | R$ 1.197,00 | 0 | 5 |
+| v5.9 controle · 1 | R$ 635,20 | 6/9 | R$ 239,40 | 0 | 1 |
+| v5.9 controle · 5 | R$ 3.176,00 | 6/9 | R$ 1.197,00 | 0 | 5 |
+| v5.9 escalonada · passo 5 | R$ 997,60 | 7/9 | R$ 488,80 | 8 | 4 |
+| Sensibilidade · passo 2,5 | R$ 843,20 | 7/9 | R$ 786,00 | 10 | 5 |
+| Sensibilidade · passo 7,5 | R$ 771,40 | 6/9 | R$ 398,80 | 4 | 3 |
+
+No cenário principal, cinco operações receberam reforços e a média melhorou 5,52 pontos, em média, nesse grupo, medidos do primeiro preenchimento à média final na direção que aproxima a posição do preço adverso. A pior operação foi de −R$ 488,80. Contra o controle de um contrato, a versão escalonada ganhou mais R$ 362,40 e o drawdown aumentou R$ 249,40. Contra cinco fixos, o líquido caiu R$ 2.178,40 e o drawdown caiu R$ 708,20. O resultado ficou R$ 2.002,40 abaixo da meta diária de R$ 3 mil. A tarde isolada deu −R$ 483,20 com o passo principal. No estresse, essa variante fez R$ 892,00 na sessão completa e −R$ 559,00 na tarde. O passo de 2,5 atingiu o teto de cinco e teve maior drawdown. Os passos de sensibilidade foram declarados antes do replay. [Matriz completa](replays.csv)
+
+## Reprodução e testes
+
+- SHA executado `da069794be92fd3e6985d8a93cfcaa15885100a6`. Referência `b9b756cc796db497fd0efd54dca9716a12ae1517`.
+- O simulador compilou as duas fontes e a suíte passou com 159 testes. Os 28 replays produziram JSON idêntico na repetição. Nas quatro combinações de horário e custo, os preenchimentos da v5.9 desligada coincidiram com os da v5.8.
+- Os sintéticos cobrem compras e vendas, quantidades crescentes, stop fixo, alvo na grade, stop com a quantidade ampliada na barra do reforço, rejeição em gap ou recuperação na abertura, cancelamento na lacuna, incremento truncado, trava diária e equivalência com a opção desligada. [Testes](../../../../tests/test_wdo_preco_medio.py)
+- Para conferir no Profit, importe a v5.9 no Editor de Estratégias, selecione Backtest OHLC, **WDOZ26 de 1 min**, pregão 30/11/2026, quantidade inicial 1, quantidade máxima 5, Executar nos Limites ativo e os parâmetros de custo e lógica da matriz. Exporte console, operações, configuração e histórico de ordens se disponível. A aceitação de ordens, as quantidades de proteção e o comportamento stop-limit devem ser conferidos no Profit com essa configuração.
+- O CSV original fica no Windows. A publicação contém agregados, parâmetros, manifesto, hashes e fonte NTSL. [Fontes para revisão](fontes_gemini.txt) · [Hashes](SHA256SUMS.txt)
+
+```powershell
+$protocolo = "docs/colaboracao/evidencias/WDOZ26_preco_medio_20261130_v1/protocolo.json"
+py -3.11 -m tools.wdo_preco_medio --wdo $csvWdo --protocolo $protocolo --saida $resultado
+py -3.11 -m pytest -q
+```
+
+===== protocolo.json =====
+{
+  "rodada22": "docs/colaboracao/evidencias/WDOZ26_ag_20261130_v1",
+  "congelamento_sha256": "f554365dd1026c7c3d17551a20148c72524309fcdf4a4e349f47a44008a3a7d4",
+  "estrategias": {
+    "v58": "estrategias/execucao/Modelo_Unificado_v5_8.ntsl",
+    "v59": "estrategias/execucao/Modelo_Unificado_v5_9.ntsl"
+  },
+  "recortes": [
+    "sessao_completa",
+    "tarde"
+  ],
+  "custos": [
+    "principal",
+    "estresse"
+  ],
+  "cenarios": {
+    "v58_fixo_5": {
+      "estrategia": "v58",
+      "inputs": {
+        "p_lote": 5
+      }
+    },
+    "v59_desativada_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_lote": 5,
+        "p_media_ativa": 0
+      }
+    },
+    "controle_fixo_1": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 1
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "controle_fixo_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 5,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "preco_medio_1_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "sensibilidade_passo_2_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 2.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    },
+    "sensibilidade_passo_7_5": {
+      "estrategia": "v59",
+      "inputs": {
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 7.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "flags": {
+        "avaliacao_pos_preenchimento": true,
+        "reforco_posicao_na_abertura": true
+      }
+    }
+  }
+}
+
+===== resultado.json =====
+{
+  "sha_executado": "da069794be92fd3e6985d8a93cfcaa15885100a6",
+  "data": "2026-11-30",
+  "fonte_sha256": "bdf3cfb19500a2cdf4ff060c2894153a2a3ba57fd6b823e4cbd42316bab3648d",
+  "fontes_ntsl": {
+    "v58": {
+      "caminho": "estrategias/execucao/Modelo_Unificado_v5_8.ntsl",
+      "sha256": "16ee74d277add73798e26cd9d2653d26b7b375eac37c9d23455dd64b3662b20a"
+    },
+    "v59": {
+      "caminho": "estrategias/execucao/Modelo_Unificado_v5_9.ntsl",
+      "sha256": "2b3180cc84e11a1157969cde4a6dc12a8c18a0d3a361c8ba86130b8ee816bc60"
+    }
+  },
+  "resultados": [
+    {
+      "recorte": "sessao_completa",
+      "custo": "principal",
+      "perfil": "v58_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 3176.0,
+      "media_operacao": 352.88889,
+      "fator_lucro_liquido": 3.52464,
+      "drawdown_max": 1197.0,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -1086.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 9
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 99.0,
+      "lucro_bruto": 3275.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "principal",
+      "perfil": "v59_desativada_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 3176.0,
+      "media_operacao": 352.88889,
+      "fator_lucro_liquido": 3.52464,
+      "drawdown_max": 1197.0,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -1086.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 9
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 99.0,
+      "lucro_bruto": 3275.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "principal",
+      "perfil": "controle_fixo_1",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 1
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 635.2,
+      "media_operacao": 70.57778,
+      "fator_lucro_liquido": 3.52464,
+      "drawdown_max": 239.4,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -217.2,
+      "max_contratos": 1,
+      "posicoes_por_lote_maximo": {
+        "1": 9
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 19.8,
+      "lucro_bruto": 655.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "principal",
+      "perfil": "controle_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 5,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 3176.0,
+      "media_operacao": 352.88889,
+      "fator_lucro_liquido": 3.52464,
+      "drawdown_max": 1197.0,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -1086.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 9
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 99.0,
+      "lucro_bruto": 3275.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "principal",
+      "perfil": "preco_medio_1_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 7,
+      "liquido": 997.6,
+      "media_operacao": 110.84444,
+      "fator_lucro_liquido": 2.99122,
+      "drawdown_max": 488.8,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -488.8,
+      "max_contratos": 4,
+      "posicoes_por_lote_maximo": {
+        "1": 4,
+        "2": 3,
+        "3": 1,
+        "4": 1
+      },
+      "reforcos": 8,
+      "operacoes_com_reforco": 5,
+      "melhora_media_pontos": 5.516667,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 37.4,
+      "lucro_bruto": 1035.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "principal",
+      "perfil": "sensibilidade_passo_2_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 2.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 7,
+      "liquido": 843.2,
+      "media_operacao": 93.68889,
+      "fator_lucro_liquido": 2.05638,
+      "drawdown_max": 786.0,
+      "duracao_mediana_s": 960.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -786.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "1": 3,
+        "2": 4,
+        "3": 1,
+        "5": 1
+      },
+      "reforcos": 10,
+      "operacoes_com_reforco": 6,
+      "melhora_media_pontos": 4.222222,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 41.8,
+      "lucro_bruto": 885.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "principal",
+      "perfil": "sensibilidade_passo_7_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 7.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 771.4,
+      "media_operacao": 85.71111,
+      "fator_lucro_liquido": 2.87689,
+      "drawdown_max": 398.8,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -376.6,
+      "max_contratos": 3,
+      "posicoes_por_lote_maximo": {
+        "1": 6,
+        "2": 2,
+        "3": 1
+      },
+      "reforcos": 4,
+      "operacoes_com_reforco": 3,
+      "melhora_media_pontos": 6.055556,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 28.6,
+      "lucro_bruto": 800.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "estresse",
+      "perfil": "v58_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 2215.0,
+      "media_operacao": 276.875,
+      "fator_lucro_liquido": 2.54355,
+      "drawdown_max": 1315.0,
+      "duracao_mediana_s": 1860.0,
+      "duracao_p90_s": 4427.999999999999,
+      "pior_operacao": -1145.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 8
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 5,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 160.0,
+      "lucro_bruto": 2375.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "estresse",
+      "perfil": "v59_desativada_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 2215.0,
+      "media_operacao": 276.875,
+      "fator_lucro_liquido": 2.54355,
+      "drawdown_max": 1315.0,
+      "duracao_mediana_s": 1860.0,
+      "duracao_p90_s": 4427.999999999999,
+      "pior_operacao": -1145.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 8
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 5,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 160.0,
+      "lucro_bruto": 2375.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "estresse",
+      "perfil": "controle_fixo_1",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 1
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 443.0,
+      "media_operacao": 55.375,
+      "fator_lucro_liquido": 2.54355,
+      "drawdown_max": 263.0,
+      "duracao_mediana_s": 1860.0,
+      "duracao_p90_s": 4427.999999999999,
+      "pior_operacao": -229.0,
+      "max_contratos": 1,
+      "posicoes_por_lote_maximo": {
+        "1": 8
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 5,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 32.0,
+      "lucro_bruto": 475.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "estresse",
+      "perfil": "controle_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 5,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 8,
+      "acertos": 5,
+      "liquido": 2215.0,
+      "media_operacao": 276.875,
+      "fator_lucro_liquido": 2.54355,
+      "drawdown_max": 1315.0,
+      "duracao_mediana_s": 1860.0,
+      "duracao_p90_s": 4427.999999999999,
+      "pior_operacao": -1145.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 8
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 5,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 160.0,
+      "lucro_bruto": 2375.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "estresse",
+      "perfil": "preco_medio_1_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 892.0,
+      "media_operacao": 99.11111,
+      "fator_lucro_liquido": 2.53002,
+      "drawdown_max": 559.0,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -536.0,
+      "max_contratos": 4,
+      "posicoes_por_lote_maximo": {
+        "1": 4,
+        "2": 3,
+        "3": 1,
+        "4": 1
+      },
+      "reforcos": 8,
+      "operacoes_com_reforco": 5,
+      "melhora_media_pontos": 5.466667,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 68.0,
+      "lucro_bruto": 960.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "estresse",
+      "perfil": "sensibilidade_passo_2_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 2.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 720.0,
+      "media_operacao": 80.0,
+      "fator_lucro_liquido": 1.79911,
+      "drawdown_max": 868.0,
+      "duracao_mediana_s": 1380.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -845.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "1": 2,
+        "2": 5,
+        "3": 1,
+        "5": 1
+      },
+      "reforcos": 11,
+      "operacoes_com_reforco": 7,
+      "melhora_media_pontos": 3.72619,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 80.0,
+      "lucro_bruto": 800.0
+    },
+    {
+      "recorte": "sessao_completa",
+      "custo": "estresse",
+      "perfil": "sensibilidade_passo_7_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 915.0,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 7.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 9,
+      "acertos": 6,
+      "liquido": 819.0,
+      "media_operacao": 91.0,
+      "fator_lucro_liquido": 2.638,
+      "drawdown_max": 476.0,
+      "duracao_mediana_s": 1440.0,
+      "duracao_p90_s": 3912.000000000001,
+      "pior_operacao": -442.0,
+      "max_contratos": 3,
+      "posicoes_por_lote_maximo": {
+        "1": 5,
+        "2": 3,
+        "3": 1
+      },
+      "reforcos": 5,
+      "operacoes_com_reforco": 4,
+      "melhora_media_pontos": 5.104167,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "limit": 6,
+        "market": 3
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 56.0,
+      "lucro_bruto": 875.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "principal",
+      "perfil": "v58_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -1197.0,
+      "media_operacao": -598.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 1197.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -1086.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 22.0,
+      "lucro_bruto": -1175.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "principal",
+      "perfil": "v59_desativada_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -1197.0,
+      "media_operacao": -598.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 1197.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -1086.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 22.0,
+      "lucro_bruto": -1175.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "principal",
+      "perfil": "controle_fixo_1",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 1
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -239.4,
+      "media_operacao": -119.7,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 239.4,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -217.2,
+      "max_contratos": 1,
+      "posicoes_por_lote_maximo": {
+        "1": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 4.4,
+      "lucro_bruto": -235.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "principal",
+      "perfil": "controle_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 5,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -1197.0,
+      "media_operacao": -598.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 1197.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -1086.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 22.0,
+      "lucro_bruto": -1175.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "principal",
+      "perfil": "preco_medio_1_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 1,
+      "liquido": -483.2,
+      "media_operacao": -241.6,
+      "fator_lucro_liquido": 0.01146,
+      "drawdown_max": 488.8,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -488.8,
+      "max_contratos": 4,
+      "posicoes_por_lote_maximo": {
+        "2": 1,
+        "4": 1
+      },
+      "reforcos": 4,
+      "operacoes_com_reforco": 2,
+      "melhora_media_pontos": 6.0,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 13.2,
+      "lucro_bruto": -470.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "principal",
+      "perfil": "sensibilidade_passo_2_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 2.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 1,
+      "liquido": -785.4,
+      "media_operacao": -392.7,
+      "fator_lucro_liquido": 0.00076,
+      "drawdown_max": 786.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -786.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "2": 1,
+        "5": 1
+      },
+      "reforcos": 5,
+      "operacoes_com_reforco": 2,
+      "melhora_media_pontos": 4.125,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 15.4,
+      "lucro_bruto": -770.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "principal",
+      "perfil": "sensibilidade_passo_7_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 7.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 1.1,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 1.1,
+        "slippage_ticks": 1,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -398.8,
+      "media_operacao": -199.4,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 398.8,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -376.6,
+      "max_contratos": 3,
+      "posicoes_por_lote_maximo": {
+        "1": 1,
+        "3": 1
+      },
+      "reforcos": 2,
+      "operacoes_com_reforco": 1,
+      "melhora_media_pontos": 9.166667,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 8.8,
+      "lucro_bruto": -390.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "estresse",
+      "perfil": "v58_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -1315.0,
+      "media_operacao": -657.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 1315.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -1145.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 40.0,
+      "lucro_bruto": -1275.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "estresse",
+      "perfil": "v59_desativada_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 5,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 0
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": false,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -1315.0,
+      "media_operacao": -657.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 1315.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -1145.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 40.0,
+      "lucro_bruto": -1275.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "estresse",
+      "perfil": "controle_fixo_1",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 1
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -263.0,
+      "media_operacao": -131.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 263.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -229.0,
+      "max_contratos": 1,
+      "posicoes_por_lote_maximo": {
+        "1": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 8.0,
+      "lucro_bruto": -255.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "estresse",
+      "perfil": "controle_fixo_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 5,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -1315.0,
+      "media_operacao": -657.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 1315.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -1145.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "5": 2
+      },
+      "reforcos": 0,
+      "operacoes_com_reforco": 0,
+      "melhora_media_pontos": null,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 40.0,
+      "lucro_bruto": -1275.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "estresse",
+      "perfil": "preco_medio_1_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -559.0,
+      "media_operacao": -279.5,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 559.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -536.0,
+      "max_contratos": 4,
+      "posicoes_por_lote_maximo": {
+        "2": 1,
+        "4": 1
+      },
+      "reforcos": 4,
+      "operacoes_com_reforco": 2,
+      "melhora_media_pontos": 5.875,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 24.0,
+      "lucro_bruto": -535.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "estresse",
+      "perfil": "sensibilidade_passo_2_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 2.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -868.0,
+      "media_operacao": -434.0,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 868.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -845.0,
+      "max_contratos": 5,
+      "posicoes_por_lote_maximo": {
+        "2": 1,
+        "5": 1
+      },
+      "reforcos": 5,
+      "operacoes_com_reforco": 2,
+      "melhora_media_pontos": 4.125,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 28.0,
+      "lucro_bruto": -840.0
+    },
+    {
+      "recorte": "tarde",
+      "custo": "estresse",
+      "perfil": "sensibilidade_passo_7_5",
+      "parametros": {
+        "p_exec_tick": 0,
+        "p_periodo_atr": 14.0,
+        "p_periodo_regime_atr": 30,
+        "p_desvio_vwap": 2.1,
+        "p_modo_banda": 0.0,
+        "p_periodo_desvio": 20.0,
+        "p_zscore_vol": 1.15,
+        "p_stop_pontos": 35,
+        "p_alvo_pontos": 15,
+        "p_minimotrades": 400,
+        "p_lote": 1,
+        "p_offset_limite_stop": 1,
+        "p_barras_espera": 1,
+        "p_max_entradas_dia": 10,
+        "p_hora_inicio": 1330,
+        "p_hora_fim_entradas": 1645.0,
+        "p_hora_zeragem": 1700.0,
+        "p_noticia1_ini": 1025.0,
+        "p_noticia1_fim": 1035.0,
+        "p_noticia2_ini": 1425.0,
+        "p_noticia2_fim": 1435.0,
+        "p_zerar_na_noticia": 1.0,
+        "p_media_ativa": 1,
+        "p_lote_incremento": 1,
+        "p_passo_media_pontos": 7.5,
+        "p_risco_max_operacao": 1900,
+        "p_perda_max_dia": 2000,
+        "p_valor_ponto": 10,
+        "p_custo_lado": 2,
+        "p_lote_inicial": 1,
+        "p_lote_maximo": 5
+      },
+      "regras": {
+        "custo_por_contrato_lado": 2,
+        "slippage_ticks": 2,
+        "limite_exige_ultrapassar": false,
+        "ordem_so_proxima_barra": true,
+        "historico_continuo": true,
+        "latencia_barras": 0,
+        "motor_ticks": false,
+        "latencia_ticks_ms": 0,
+        "lacuna_ticks_ms": 5000,
+        "volume_financeiro_ntsl": true,
+        "agressao_por_barra": false,
+        "agressao_referencia_injetada": true,
+        "vwap_continuo_lacunas": true,
+        "protecao_no_candle_entrada": false,
+        "rastrear_ordens": true,
+        "avaliacao_pos_preenchimento": true,
+        "historico_continuo_lacunas": false,
+        "entrada_mercado_atraves_lacuna": false,
+        "protecoes_ate_cancelar": false,
+        "ajuste_tick_saidas_venda": false,
+        "reforco_posicao_na_abertura": true
+      },
+      "operacoes": 2,
+      "acertos": 0,
+      "liquido": -476.0,
+      "media_operacao": -238.0,
+      "fator_lucro_liquido": 0.0,
+      "drawdown_max": 476.0,
+      "duracao_mediana_s": 5460.0,
+      "duracao_p90_s": 7524.0,
+      "pior_operacao": -442.0,
+      "max_contratos": 3,
+      "posicoes_por_lote_maximo": {
+        "1": 1,
+        "3": 1
+      },
+      "reforcos": 2,
+      "operacoes_com_reforco": 1,
+      "melhora_media_pontos": 8.166667,
+      "reforcos_rejeitados": 0,
+      "saidas": {
+        "market": 2
+      },
+      "ambiguidades_ohlc": 0,
+      "lacunas_expostas": 0,
+      "custos": 16.0,
+      "lucro_bruto": -460.0
+    }
+  ]
+}
+
+===== replays.csv =====
+recorte,custo,perfil,operacoes,acertos,liquido,media_operacao,fator_lucro_liquido,drawdown_max,duracao_mediana_s,duracao_p90_s,pior_operacao,max_contratos,posicoes_por_lote_maximo,reforcos,operacoes_com_reforco,melhora_media_pontos,reforcos_rejeitados,saidas,ambiguidades_ohlc,lacunas_expostas,custos,lucro_bruto
+sessao_completa,principal,v58_fixo_5,9,6,3176.0,352.88889,3.52464,1197.0,1440.0,3912.000000000001,-1086.0,5,"{""5"":9}",0,0,,0,"{""limit"":6,""market"":3}",0,0,99.0,3275.0
+sessao_completa,principal,v59_desativada_5,9,6,3176.0,352.88889,3.52464,1197.0,1440.0,3912.000000000001,-1086.0,5,"{""5"":9}",0,0,,0,"{""limit"":6,""market"":3}",0,0,99.0,3275.0
+sessao_completa,principal,controle_fixo_1,9,6,635.2,70.57778,3.52464,239.4,1440.0,3912.000000000001,-217.2,1,"{""1"":9}",0,0,,0,"{""limit"":6,""market"":3}",0,0,19.8,655.0
+sessao_completa,principal,controle_fixo_5,9,6,3176.0,352.88889,3.52464,1197.0,1440.0,3912.000000000001,-1086.0,5,"{""5"":9}",0,0,,0,"{""limit"":6,""market"":3}",0,0,99.0,3275.0
+sessao_completa,principal,preco_medio_1_5,9,7,997.6,110.84444,2.99122,488.8,1440.0,3912.000000000001,-488.8,4,"{""1"":4,""2"":3,""3"":1,""4"":1}",8,5,5.516667,0,"{""limit"":6,""market"":3}",0,0,37.4,1035.0
+sessao_completa,principal,sensibilidade_passo_2_5,9,7,843.2,93.68889,2.05638,786.0,960.0,3912.000000000001,-786.0,5,"{""1"":3,""2"":4,""3"":1,""5"":1}",10,6,4.222222,0,"{""limit"":6,""market"":3}",0,0,41.8,885.0
+sessao_completa,principal,sensibilidade_passo_7_5,9,6,771.4,85.71111,2.87689,398.8,1440.0,3912.000000000001,-376.6,3,"{""1"":6,""2"":2,""3"":1}",4,3,6.055556,0,"{""limit"":6,""market"":3}",0,0,28.6,800.0
+sessao_completa,estresse,v58_fixo_5,8,5,2215.0,276.875,2.54355,1315.0,1860.0,4427.999999999999,-1145.0,5,"{""5"":8}",0,0,,0,"{""limit"":5,""market"":3}",0,0,160.0,2375.0
+sessao_completa,estresse,v59_desativada_5,8,5,2215.0,276.875,2.54355,1315.0,1860.0,4427.999999999999,-1145.0,5,"{""5"":8}",0,0,,0,"{""limit"":5,""market"":3}",0,0,160.0,2375.0
+sessao_completa,estresse,controle_fixo_1,8,5,443.0,55.375,2.54355,263.0,1860.0,4427.999999999999,-229.0,1,"{""1"":8}",0,0,,0,"{""limit"":5,""market"":3}",0,0,32.0,475.0
+sessao_completa,estresse,controle_fixo_5,8,5,2215.0,276.875,2.54355,1315.0,1860.0,4427.999999999999,-1145.0,5,"{""5"":8}",0,0,,0,"{""limit"":5,""market"":3}",0,0,160.0,2375.0
+sessao_completa,estresse,preco_medio_1_5,9,6,892.0,99.11111,2.53002,559.0,1440.0,3912.000000000001,-536.0,4,"{""1"":4,""2"":3,""3"":1,""4"":1}",8,5,5.466667,0,"{""limit"":6,""market"":3}",0,0,68.0,960.0
+sessao_completa,estresse,sensibilidade_passo_2_5,9,6,720.0,80.0,1.79911,868.0,1380.0,3912.000000000001,-845.0,5,"{""1"":2,""2"":5,""3"":1,""5"":1}",11,7,3.72619,0,"{""limit"":6,""market"":3}",0,0,80.0,800.0
+sessao_completa,estresse,sensibilidade_passo_7_5,9,6,819.0,91.0,2.638,476.0,1440.0,3912.000000000001,-442.0,3,"{""1"":5,""2"":3,""3"":1}",5,4,5.104167,0,"{""limit"":6,""market"":3}",0,0,56.0,875.0
+tarde,principal,v58_fixo_5,2,0,-1197.0,-598.5,0.0,1197.0,5460.0,7524.0,-1086.0,5,"{""5"":2}",0,0,,0,"{""market"":2}",0,0,22.0,-1175.0
+tarde,principal,v59_desativada_5,2,0,-1197.0,-598.5,0.0,1197.0,5460.0,7524.0,-1086.0,5,"{""5"":2}",0,0,,0,"{""market"":2}",0,0,22.0,-1175.0
+tarde,principal,controle_fixo_1,2,0,-239.4,-119.7,0.0,239.4,5460.0,7524.0,-217.2,1,"{""1"":2}",0,0,,0,"{""market"":2}",0,0,4.4,-235.0
+tarde,principal,controle_fixo_5,2,0,-1197.0,-598.5,0.0,1197.0,5460.0,7524.0,-1086.0,5,"{""5"":2}",0,0,,0,"{""market"":2}",0,0,22.0,-1175.0
+tarde,principal,preco_medio_1_5,2,1,-483.2,-241.6,0.01146,488.8,5460.0,7524.0,-488.8,4,"{""2"":1,""4"":1}",4,2,6.0,0,"{""market"":2}",0,0,13.2,-470.0
+tarde,principal,sensibilidade_passo_2_5,2,1,-785.4,-392.7,0.00076,786.0,5460.0,7524.0,-786.0,5,"{""2"":1,""5"":1}",5,2,4.125,0,"{""market"":2}",0,0,15.4,-770.0
+tarde,principal,sensibilidade_passo_7_5,2,0,-398.8,-199.4,0.0,398.8,5460.0,7524.0,-376.6,3,"{""1"":1,""3"":1}",2,1,9.166667,0,"{""market"":2}",0,0,8.8,-390.0
+tarde,estresse,v58_fixo_5,2,0,-1315.0,-657.5,0.0,1315.0,5460.0,7524.0,-1145.0,5,"{""5"":2}",0,0,,0,"{""market"":2}",0,0,40.0,-1275.0
+tarde,estresse,v59_desativada_5,2,0,-1315.0,-657.5,0.0,1315.0,5460.0,7524.0,-1145.0,5,"{""5"":2}",0,0,,0,"{""market"":2}",0,0,40.0,-1275.0
+tarde,estresse,controle_fixo_1,2,0,-263.0,-131.5,0.0,263.0,5460.0,7524.0,-229.0,1,"{""1"":2}",0,0,,0,"{""market"":2}",0,0,8.0,-255.0
+tarde,estresse,controle_fixo_5,2,0,-1315.0,-657.5,0.0,1315.0,5460.0,7524.0,-1145.0,5,"{""5"":2}",0,0,,0,"{""market"":2}",0,0,40.0,-1275.0
+tarde,estresse,preco_medio_1_5,2,0,-559.0,-279.5,0.0,559.0,5460.0,7524.0,-536.0,4,"{""2"":1,""4"":1}",4,2,5.875,0,"{""market"":2}",0,0,24.0,-535.0
+tarde,estresse,sensibilidade_passo_2_5,2,0,-868.0,-434.0,0.0,868.0,5460.0,7524.0,-845.0,5,"{""2"":1,""5"":1}",5,2,4.125,0,"{""market"":2}",0,0,28.0,-840.0
+tarde,estresse,sensibilidade_passo_7_5,2,0,-476.0,-238.0,0.0,476.0,5460.0,7524.0,-442.0,3,"{""1"":1,""3"":1}",2,1,8.166667,0,"{""market"":2}",0,0,16.0,-460.0
+
+===== Modelo_Unificado_v5_9.ntsl =====
+{ Modelo Unificado v5.9 - candidata WDO com preco medio e reforco limitado. }
+{ OHLC experimental: no simulador, habilite avaliacao-pos-preenchimento }
+{ e reforco-posicao-na-abertura. A paridade nativa esta pendente. }
+{ Sem reforcos (p_Media_Ativa = 0), preserva as ordens da v5.8. }
+
+input
+  p_Exec_Tick(1);
+  p_Periodo_ATR(14);
+  p_Periodo_Regime_ATR(50);
+  p_Desvio_VWAP(2.1);
+  p_Modo_Banda(0);           { 0 = StdDevs(Close) como v5.7; 1 = desvio em torno da VWAP }
+  p_Periodo_Desvio(20);
+  p_ZScore_Vol(1.5);
+  p_Stop_Pontos(350);
+  p_Alvo_Pontos(400);
+  p_MinimoTrades(100);
+  p_Lote(5);
+  p_Media_Ativa(0);
+  p_Lote_Inicial(1);
+  p_Lote_Maximo(5);
+  p_Lote_Incremento(1);
+  p_Passo_Media_Pontos(5);
+  p_Risco_Max_Operacao(1900);
+  p_Perda_Max_Dia(2000);
+  p_Valor_Ponto(10);
+  p_Custo_Lado(1.10);
+  p_Offset_Limite_Stop(50);
+  p_Barras_Espera(3);        { candles sem nova entrada apos uma saida }
+  p_Max_Entradas_Dia(10);
+  p_Hora_Inicio(0915);
+  p_Hora_Fim_Entradas(1645);
+  p_Hora_Zeragem(1700);
+  p_Noticia1_Ini(1025);      { 0 = janela desligada }
+  p_Noticia1_Fim(1035);
+  p_Noticia2_Ini(1425);
+  p_Noticia2_Fim(1435);
+  p_Zerar_Na_Noticia(1);     { 1 = zera na janela (como v5.7); 0 = so bloqueia entradas }
+
+var
+  v_VWAP_Diaria        : Float;
+  v_Dist_VWAP          : Float;
+  v_Dist_VWAP_Quad     : Float;
+  v_Desvio_Padrao      : Float;
+  v_Banda_Superior     : Float;
+  v_Banda_Inferior     : Float;
+  v_TrueRange          : Float;
+  v_ATR                : Float;
+  v_Media_ATR          : Float;
+  v_Saldo_Agressao     : Float;
+  v_Media_Volume       : Float;
+  v_Desvio_Volume      : Float;
+  v_Volume_ZScore      : Float;
+  v_Regime_Mercado     : Integer;
+  v_Sinal_Compra       : Boolean;
+  v_Sinal_Venda        : Boolean;
+  v_Compra_Conf        : Boolean;
+  v_Venda_Conf         : Boolean;
+  v_Densidade_OK       : Boolean;
+  v_Aquecido           : Boolean;
+  v_Na_Noticia         : Boolean;
+  v_Pregao_Ativo       : Boolean;
+  v_Zerar              : Boolean;
+  v_Pode_Entrar        : Boolean;
+  v_Posicionado        : Boolean;
+  v_Estava_Posicionado : Boolean;
+  v_Barra_Ult_Entr     : Integer;
+  v_Barra_Ult_Saida    : Integer;
+  v_Entradas_Dia       : Integer;
+  v_Qtd                : Integer;
+  v_Lote_Entrada, v_Reforco, v_Qtd_Anterior, v_Barra_Ult_Reforco : Integer;
+  v_Data_Risco : Integer;
+  v_Media_Ativa, v_Trava_Dia, v_Pode_Reforcar : Boolean;
+  v_Media_Anterior, v_Media, v_Primeiro_Preco, v_Ultimo_Preco : Float;
+  v_Stop_Fixo, v_Nivel_Alvo, v_Tick, v_Risco_Projetado : Float;
+
+begin
+  { ================= Indicadores (candle atual) ================= }
+  v_VWAP_Diaria    := VWAP(1);
+  v_Dist_VWAP      := Close - v_VWAP_Diaria;
+  v_Dist_VWAP_Quad := v_Dist_VWAP * v_Dist_VWAP;
+
+  if p_Modo_Banda = 1 then
+    v_Desvio_Padrao := Power(Media(p_Periodo_Desvio, v_Dist_VWAP_Quad), 0.5)
+  else
+    v_Desvio_Padrao := StdDevs(Close, p_Periodo_Desvio);
+
+  v_Banda_Superior := v_VWAP_Diaria + (p_Desvio_VWAP * v_Desvio_Padrao);
+  v_Banda_Inferior := v_VWAP_Diaria - (p_Desvio_VWAP * v_Desvio_Padrao);
+
+  v_TrueRange      := TrueRange;
+  v_ATR            := Media(p_Periodo_ATR, v_TrueRange);
+  v_Media_ATR      := Media(p_Periodo_Regime_ATR, v_ATR);
+  v_Saldo_Agressao := AgressionVolBalance;
+
+  v_Media_Volume   := Media(20, Volume);
+  v_Desvio_Volume  := StdDevs(Volume, 20);
+
+  { z-score do candle atual contra os 20 candles anteriores }
+  if v_Desvio_Volume[1] > 0 then
+    v_Volume_ZScore := (Volume - v_Media_Volume[1]) / v_Desvio_Volume[1]
+  else
+    v_Volume_ZScore := 0;
+
+  { 1 = tendencia; 2 = reversao por exaustao; 0 = ruido/bloqueado }
+  if (v_ATR > v_Media_ATR)
+     and (Abs(Close - v_VWAP_Diaria) > (1.2 * v_Desvio_Padrao)) then
+    v_Regime_Mercado := 1
+  else if ((Low <= v_Banda_Inferior) or (High >= v_Banda_Superior))
+          and (v_Volume_ZScore > p_ZScore_Vol) then
+    v_Regime_Mercado := 2
+  else
+    v_Regime_Mercado := 0;
+
+  v_Sinal_Compra :=
+    ((v_Regime_Mercado = 1) and (Close > v_VWAP_Diaria)
+     and (v_Saldo_Agressao > 0) and (v_Volume_ZScore > p_ZScore_Vol))
+    or
+    ((v_Regime_Mercado = 2) and (Low <= v_Banda_Inferior)
+     and (v_Saldo_Agressao > 0));
+
+  v_Sinal_Venda :=
+    ((v_Regime_Mercado = 1) and (Close < v_VWAP_Diaria)
+     and (v_Saldo_Agressao < 0) and (v_Volume_ZScore > p_ZScore_Vol))
+    or
+    ((v_Regime_Mercado = 2) and (High >= v_Banda_Superior)
+     and (v_Saldo_Agressao < 0));
+
+  { ================= Sinal confirmado (candle fechado) ================= }
+  if p_Exec_Tick = 1 then
+  begin
+    v_Compra_Conf  := v_Sinal_Compra[1];
+    v_Venda_Conf   := v_Sinal_Venda[1];
+    v_Densidade_OK := Trades[1] > p_MinimoTrades;
+  end
+  else
+  begin
+    v_Compra_Conf  := v_Sinal_Compra;
+    v_Venda_Conf   := v_Sinal_Venda;
+    v_Densidade_OK := Trades > p_MinimoTrades;
+  end;
+
+  v_Aquecido := CurrentBar > (p_Periodo_ATR + p_Periodo_Regime_ATR + p_Periodo_Desvio + 2);
+
+  { ================= Controle de estado ================= }
+  if Date <> Date[1] then
+    v_Entradas_Dia := 0;
+
+  v_Posicionado := IsBought or IsSold;
+  if v_Estava_Posicionado and (not v_Posicionado) then
+    v_Barra_Ult_Saida := CurrentBar;
+
+  { ================= Filtros de horario ================= }
+  v_Na_Noticia :=
+    ((p_Noticia1_Ini > 0) and (Time >= p_Noticia1_Ini) and (Time <= p_Noticia1_Fim))
+    or
+    ((p_Noticia2_Ini > 0) and (Time >= p_Noticia2_Ini) and (Time <= p_Noticia2_Fim));
+
+  v_Pregao_Ativo := (Time >= p_Hora_Inicio) and (Time <= p_Hora_Zeragem);
+
+  v_Zerar := (not v_Pregao_Ativo)
+             or (v_Na_Noticia and (p_Zerar_Na_Noticia = 1));
+
+  v_Pode_Entrar := v_Pregao_Ativo
+                   and (Time <= p_Hora_Fim_Entradas)
+                   and (not v_Na_Noticia)
+                   and v_Densidade_OK
+                   and v_Aquecido
+                   and (CurrentBar <> v_Barra_Ult_Entr)
+                   and (CurrentBar >= v_Barra_Ult_Saida + p_Barras_Espera)
+                   and (v_Entradas_Dia < p_Max_Entradas_Dia);
+
+  v_Qtd := Abs(Position);
+  v_Lote_Entrada := p_Lote;
+  v_Media_Ativa := (p_Media_Ativa = 1) and (p_Exec_Tick = 0);
+  if v_Media_Ativa then
+  begin
+    v_Lote_Entrada := Min(Floor(p_Lote_Inicial), Floor(p_Lote_Maximo));
+    if v_Data_Risco <> Date then
+    begin
+      v_Data_Risco := Date;
+      v_Trava_Dia := False;
+    end;
+
+    if (p_Perda_Max_Dia > 0) and (DailyResult(True) <= -p_Perda_Max_Dia) then
+      v_Trava_Dia := True;
+
+    if (v_Lote_Entrada < 1) or (p_Lote_Incremento < 1)
+       or (p_Passo_Media_Pontos <= 0) or (p_Risco_Max_Operacao <= 0)
+       or (p_Perda_Max_Dia <= 0) or (p_Valor_Ponto <= 0) or (p_Custo_Lado < 0)
+       or (p_Stop_Pontos <= 0) or (p_Alvo_Pontos <= 0)
+       or (p_Offset_Limite_Stop <= 0) then
+      v_Pode_Entrar := False
+    else if v_Lote_Entrada *
+            ((p_Stop_Pontos + p_Offset_Limite_Stop) * p_Valor_Ponto + 2 * p_Custo_Lado)
+            > p_Risco_Max_Operacao then
+      v_Pode_Entrar := False;
+
+    v_Zerar := v_Zerar or v_Trava_Dia;
+    v_Pode_Reforcar := False;
+    if v_Qtd = 0 then
+    begin
+      v_Qtd_Anterior := 0;
+      v_Media_Anterior := 0;
+      v_Barra_Ult_Reforco := 0;
+    end
+    else
+    begin
+      if IsBought then v_Media := BuyPrice
+      else v_Media := SellPrice;
+      if v_Qtd_Anterior = 0 then
+      begin
+        v_Primeiro_Preco := v_Media;
+        v_Ultimo_Preco := v_Media;
+      end
+      else if v_Qtd > v_Qtd_Anterior then
+        v_Ultimo_Preco := (v_Qtd * v_Media - v_Qtd_Anterior * v_Media_Anterior)
+                         / (v_Qtd - v_Qtd_Anterior);
+      v_Qtd_Anterior := v_Qtd;
+      v_Media_Anterior := v_Media;
+
+      v_Tick := MinPriceIncrement;
+      if IsBought then
+      begin
+        v_Stop_Fixo := Ceiling((v_Primeiro_Preco - p_Stop_Pontos) / v_Tick - 0.000000001) * v_Tick;
+        v_Nivel_Alvo := Ceiling((v_Media + p_Alvo_Pontos) / v_Tick - 0.000000001) * v_Tick;
+      end
+      else
+      begin
+        v_Stop_Fixo := Floor((v_Primeiro_Preco + p_Stop_Pontos) / v_Tick + 0.000000001) * v_Tick;
+        v_Nivel_Alvo := Floor((v_Media - p_Alvo_Pontos) / v_Tick + 0.000000001) * v_Tick;
+      end;
+
+      v_Reforco := Min(Floor(p_Lote_Incremento), Floor(p_Lote_Maximo) - v_Qtd);
+      v_Risco_Projetado := (v_Qtd + v_Reforco) *
+          ((Abs(v_Media - v_Stop_Fixo) + p_Offset_Limite_Stop) * p_Valor_Ponto + 2 * p_Custo_Lado);
+      v_Pode_Reforcar := (not v_Zerar) and (not v_Na_Noticia)
+                         and (Time <= p_Hora_Fim_Entradas) and v_Densidade_OK
+                         and (CurrentBar <> v_Barra_Ult_Entr)
+                         and (CurrentBar <> v_Barra_Ult_Reforco)
+                         and (p_Passo_Media_Pontos > 0)
+                         and (v_Reforco > 0) and (v_Risco_Projetado <= p_Risco_Max_Operacao);
+      Plot(v_Media);
+      Plot2(v_Stop_Fixo);
+      Plot3(v_Nivel_Alvo);
+    end;
+  end;
+
+  { ================= Ordens ================= }
+  if v_Media_Ativa and IsBought then
+  begin
+    SellToCoverLimit(v_Nivel_Alvo, v_Qtd);
+    SellToCoverStop(v_Stop_Fixo, v_Stop_Fixo - p_Offset_Limite_Stop, v_Qtd);
+    if v_Zerar then
+      SellToCoverAtMarket(v_Qtd)
+    else if v_Pode_Reforcar and (Close <= v_Ultimo_Preco - p_Passo_Media_Pontos)
+            and (Close < v_Media) and (Close > Open) and (Close > v_Stop_Fixo) then
+    begin
+      BuyAtMarket(v_Reforco);
+      v_Barra_Ult_Reforco := CurrentBar;
+    end;
+  end
+  else if v_Media_Ativa and IsSold then
+  begin
+    BuyToCoverLimit(v_Nivel_Alvo, v_Qtd);
+    BuyToCoverStop(v_Stop_Fixo, v_Stop_Fixo + p_Offset_Limite_Stop, v_Qtd);
+    if v_Zerar then
+      BuyToCoverAtMarket(v_Qtd)
+    else if v_Pode_Reforcar and (Close >= v_Ultimo_Preco + p_Passo_Media_Pontos)
+            and (Close > v_Media) and (Close < Open) and (Close < v_Stop_Fixo) then
+    begin
+      SellShortAtMarket(v_Reforco);
+      v_Barra_Ult_Reforco := CurrentBar;
+    end;
+  end
+  else if v_Zerar then
+  begin
+    if IsBought then
+      SellToCoverAtMarket(v_Qtd)
+    else if IsSold then
+      BuyToCoverAtMarket(v_Qtd)
+    else if HasPendingOrders then
+      CancelPendingOrders;
+  end
+  else if IsBought then
+  begin
+    SellToCoverLimit(BuyPrice + p_Alvo_Pontos, v_Qtd);
+    SellToCoverStop(BuyPrice - p_Stop_Pontos,
+                    BuyPrice - p_Stop_Pontos - p_Offset_Limite_Stop,
+                    v_Qtd);
+  end
+  else if IsSold then
+  begin
+    BuyToCoverLimit(SellPrice - p_Alvo_Pontos, v_Qtd);
+    BuyToCoverStop(SellPrice + p_Stop_Pontos,
+                   SellPrice + p_Stop_Pontos + p_Offset_Limite_Stop,
+                   v_Qtd);
+  end
+  else if v_Pode_Entrar then
+  begin
+    if HasPendingOrders then
+      CancelPendingOrders
+    else if v_Compra_Conf then
+    begin
+      BuyAtMarket(v_Lote_Entrada);
+      v_Barra_Ult_Entr := CurrentBar;
+      v_Entradas_Dia   := v_Entradas_Dia + 1;
+    end
+    else if v_Venda_Conf then
+    begin
+      SellShortAtMarket(v_Lote_Entrada);
+      v_Barra_Ult_Entr := CurrentBar;
+      v_Entradas_Dia   := v_Entradas_Dia + 1;
+    end;
+  end
+  else if HasPendingOrders and (CurrentBar <> v_Barra_Ult_Entr) then
+    CancelPendingOrders;
+
+  v_Estava_Posicionado := v_Posicionado;
+end;

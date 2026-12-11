@@ -1,0 +1,113 @@
+{ Modelo WDO VWAP v1.0. Pesquisa para Backtest OHLC de 1 minuto. }
+{ Modo 0: retomada a favor da VWAP. Modo 1: reversao apos excursao. }
+{ No simulador: avaliacao pos-preenchimento e protecoes ate cancelar. }
+input
+  p_Modo(0);
+  p_Periodo(5);
+  p_MinTrades(40);
+  p_Fator_Excursao(0.75);
+  p_Alvo_Ticks(14);
+  p_Stop_Ticks(14);
+  p_Folga_Ticks(2);
+  p_Atr_Minimo_Ticks(2);
+  p_Atr_Maximo_Ticks(40);
+  p_MaxMinutos(8);
+  p_Lote_Maximo(1);
+  p_Trava_Dia(250);
+  p_MaxEntradas(24);
+  p_Inicio(915);
+  p_Fim_Entradas(1645);
+  p_Zeragem(1700);
+
+var
+  v_Data, v_Entradas, v_Barra_Sinal, v_Hora_Sinal, v_Barra_Saida : Integer;
+  v_Pos, v_Teve_Pos, v_Trava, v_Long, v_Short, v_Pode : Boolean;
+  v_Tick, v_Vwap, v_Media, v_Atr, v_Excursao, v_Preco : Float;
+  v_Qtd : Integer;
+
+begin
+  if Date <> v_Data then
+  begin
+    v_Data := Date;
+    v_Entradas := 0;
+    v_Barra_Saida := 0;
+    v_Barra_Sinal := 0;
+    v_Teve_Pos := False;
+    v_Trava := False;
+  end;
+
+  v_Pos := IsBought or IsSold;
+  if v_Teve_Pos and not v_Pos then
+    v_Barra_Saida := CurrentBar;
+  if (not v_Pos) or (CurrentBar > v_Barra_Sinal) then
+    if DailyResult(True) <= -p_Trava_Dia then
+      v_Trava := True;
+  v_Tick := MinPriceIncrement;
+
+  if IsBought then
+  begin
+    v_Qtd := Abs(Position);
+    v_Preco := BuyPrice;
+    SellToCoverLimit(v_Preco + p_Alvo_Ticks * v_Tick, v_Qtd);
+    SellToCoverStop(v_Preco - p_Stop_Ticks * v_Tick,
+                    v_Preco - (p_Stop_Ticks + p_Folga_Ticks) * v_Tick, v_Qtd);
+    if v_Trava or (Time >= p_Zeragem) or (Time >= CalcTime(v_Hora_Sinal, p_MaxMinutos + 1)) then
+      SellToCoverAtMarket(v_Qtd);
+  end
+  else if IsSold then
+  begin
+    v_Qtd := Abs(Position);
+    v_Preco := SellPrice;
+    BuyToCoverLimit(v_Preco - p_Alvo_Ticks * v_Tick, v_Qtd);
+    BuyToCoverStop(v_Preco + p_Stop_Ticks * v_Tick,
+                   v_Preco + (p_Stop_Ticks + p_Folga_Ticks) * v_Tick, v_Qtd);
+    if v_Trava or (Time >= p_Zeragem) or (Time >= CalcTime(v_Hora_Sinal, p_MaxMinutos + 1)) then
+      BuyToCoverAtMarket(v_Qtd);
+  end
+  else if HasPendingOrders then
+  begin
+    if CurrentBar <> v_Barra_Sinal then CancelPendingOrders;
+  end
+  else
+  begin
+    v_Pode := (not v_Trava) and (Time >= p_Inicio) and (Time <= p_Fim_Entradas)
+              and (Time < p_Zeragem) and (CurrentBar > v_Barra_Saida)
+              and (CurrentBar > v_Barra_Sinal) and (v_Entradas < p_MaxEntradas);
+    if v_Pode and (Trades >= p_MinTrades) and (CurrentBar > p_Periodo)
+       and (Date = Date[p_Periodo]) and (Time = CalcTime(Time[p_Periodo], p_Periodo)) then
+    begin
+      v_Vwap := VWAP(1);
+      v_Media := Media(p_Periodo, Close);
+      v_Atr := AvgTrueRange(p_Periodo, 0);
+      if (v_Atr >= p_Atr_Minimo_Ticks * v_Tick) and (v_Atr <= p_Atr_Maximo_Ticks * v_Tick) then
+      begin
+        v_Excursao := p_Fator_Excursao * v_Atr;
+        if p_Modo = 0 then
+        begin
+          v_Long := (Close > v_Vwap) and (Close > v_Media) and (Low <= v_Media)
+                    and (Close > Open) and (Close > Close[1])
+                    and (Close - v_Media <= v_Excursao);
+          v_Short := (Close < v_Vwap) and (Close < v_Media) and (High >= v_Media)
+                     and (Close < Open) and (Close < Close[1])
+                     and (v_Media - Close <= v_Excursao);
+        end
+        else
+        begin
+          v_Long := (Close < v_Vwap) and (Low <= v_Vwap - v_Excursao)
+                    and (Close > Open) and (Close > Close[1]);
+          v_Short := (Close > v_Vwap) and (High >= v_Vwap + v_Excursao)
+                     and (Close < Open) and (Close < Close[1]);
+        end;
+        if v_Long or v_Short then
+        begin
+          if v_Long then BuyAtMarket(p_Lote_Maximo)
+          else SellShortAtMarket(p_Lote_Maximo);
+          v_Hora_Sinal := Time;
+          v_Barra_Sinal := CurrentBar;
+          v_Entradas := v_Entradas + 1;
+        end;
+      end;
+    end;
+  end;
+  v_Teve_Pos := v_Pos;
+end;
